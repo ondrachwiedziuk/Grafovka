@@ -48,13 +48,13 @@ Oblečení a batoh se počítají jako část těla, kterou zakrývají. Kdo si 
 - Úder jílcem, rukou nebo hozeným mečem. Takové údery jsou navíc zakázané.
 - Úder od spoluhráče.
 - Úder od hráče, který je mrtvý nebo se právě stahuje po zásahu.
-- Úder do hráče, který je mrtvý, stahuje se po zásahu, leží na zemi nebo stojí u základny.
-- Úder do **hlavy, krku nebo rozkroku**. Ten je zakázaný a o život při něm přijde útočník, i když to neudělal schválně. Dál se chová, jako by sám dostal zásah. Schválně nastavovat tato místa úderu je také zakázané.
+- Úder do hráče, který je mrtvý, stahuje se po zásahu, leží na zemi nebo drží v ruce telefon.
+- Úder do **hlavy, krku nebo rozkroku**. Takový úder je zakázaný, ale nikdo při něm o život nepřijde. Schválně nastavovat tato místa úderu je také zakázané.
 
 ### Co dělat po zásahu
 
 1. Nahlas řekněte „Zásah“ a kolik životů vám zbývá, například „Zásah, zbývají dva“.
-2. Zvedněte meč nad hlavu a ustupte aspoň 5 kroků od všech soupeřů.
+2. Zvedněte meč nad hlavu a ustupte aspoň 3 kroky od všech soupeřů.
 3. Nahlas napočítejte do pěti. Pak skloňte meč a můžete znovu bojovat.
 
 Dokud máte meč nad hlavou, nikdo na vás nesmí útočit, bránit vám v ústupu ani jít za vámi. Vy zatím nesmíte útočit, krýt spoluhráče ani skenovat kódy.
@@ -64,13 +64,19 @@ Po posledním životě řekněte „Mrtvý“ a jděte se oživit.
 ### Souboj více hráčů
 
 - Bojovat může libovolný počet hráčů i týmů najednou a kdokoliv se smí kdykoliv přidat.
-- Na jednoho hráče smí najednou útočit **nejvýše dva** soupeři. Ostatní počkají nebo si najdou jiného soupeře.
-- Nikoho neobkličujte, vždy musí mít kudy ustoupit.
+- Na jednoho hráče smí najednou útočit libovolný počet soupeřů. Když ho někdo zasáhne, všichni mu uvolní cestu k ústupu.
 - Zásah platí od kteréhokoliv soupeře, i zezadu nebo od někoho, koho si zasažený nevšiml.
 - Po zásahu se stahuje jen zasažený hráč, ostatní bojují dál.
 - Zasáhne-li hráče více soupeřů, než se stihne začít stahovat, ztratí jen **jeden** život.
 - Zasáhnou-li se dva hráči současně, nebo není jasné, kdo byl první, ztratí život **oba**.
 - Úder, který byl už na cestě, když byl jeho útočník zasažen, platí. Úder začatý až potom neplatí.
+
+### Souboje u stanovišť a telefon v ruce
+
+Bojovat se smí i přímo u stanovišť a základen. Kdo ale **drží v ruce telefon**, třeba protože skenuje kód, na toho nikdo nesmí útočit, strkat do něj ani mu jinak bránit ve skenování. Můžete počkat opodál, až telefon schová.
+
+- Kdo drží telefon, sám také nesmí útočit ani krýt spoluhráče.
+- Telefon se nesmí používat jako ochrana. Během souboje ho nevytahujte, a když doskenujete, hned ho schovejte.
 
 ### Bezpečnost v souboji
 
@@ -87,15 +93,13 @@ Po posledním životě řekněte „Mrtvý“ a jděte se oživit.
 
 Mrtvý hráč zvedne prázdnou ruku, meč drží čepelí k zemi a nejkratší rozumnou cestou odejde k základně svého týmu. Nesmí bojovat, skenovat stanoviště ani jinak zasahovat do hry.
 
-Na základně naskenuje její kód. Tím se oživí a má zase **3 životy**. Aplikace se ho zeptá, který tým ho zabil: je to ten, který mu vzal poslední život nebo kterému se vzdal. Kdo o něj přišel vlastní chybou, zvolí „Nevím“. Počty zabití a oživení jsou vidět ve statistikách, na body nemají vliv.
+Na základně naskenuje její kód. Tím se oživí a má zase **3 životy**. Aplikace se ho zeptá, který tým ho zabil: je to ten, který mu vzal poslední život nebo kterému se vzdal. Počty zabití a oživení jsou vidět ve statistikách, na body nemají vliv.
 
 Životy se jinak nedoplňují. Kdo ještě nějaký má, kód své základny neskenuje.
 
-Do 5 metrů od kterékoliv základny se nebojuje. Nesmíte se tam ale schovávat před soubojem ani tam čekat na soupeře.
-
 ### Když se neshodnete
 
-Platí slovo toho, kdo měl být zasažen. Pokud ani on neví, zásah neplatí, oba ustoupí o 5 kroků a začnou znovu. Opakované spory hlaste organizátorovi. Ten může hráče, který zásahy nepřiznává nebo bojuje nebezpečně, ze soubojů nebo z celé hry vyloučit.
+Platí slovo toho, kdo měl být zasažen. Pokud ani on neví, zásah neplatí, oba ustoupí o 3 kroky a začnou znovu. Opakované spory hlaste organizátorovi. Ten může hráče, který zásahy nepřiznává nebo bojuje nebezpečně, ze soubojů nebo z celé hry vyloučit.
 
 ## Aplikace
 
