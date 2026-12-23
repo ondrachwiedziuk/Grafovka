@@ -1,6 +1,6 @@
 # Pravidla
 
-Hráči jsou rozděleni do několika týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Hra trvá 60 minut, vítězí tým s nejvyšším počtem bodů na konci.
+Hráči jsou rozděleni do několika týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Hra trvá 90 minut, vítězí tým s nejvyšším počtem bodů na konci.
 
 Vybavení každého hráče se skládá z mobilního telefonu s webovou aplikací na adrese TODO, pěnového meče a pásky z krepového papíru.
 
