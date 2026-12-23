@@ -1,0 +1,24 @@
+# The application is configured in config.json, not here.
+services:
+  app:
+    build: .
+    user: "1000:1000" # owner of game.json, which the application writes
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/data # the directory, not single files, as game.json is replaced when saving
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: grafovka
+      POSTGRES_HOST_AUTH_METHOD: trust # reachable only from the app container
+    volumes:
+      - db:/var/lib/postgresql
+    restart: unless-stopped
+
+volumes:
+  db:

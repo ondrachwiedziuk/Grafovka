@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16181d">
+  <title>Plátno – Grafovka</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <script src="/static/vendor/leaflet.js" defer></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/screen.js"></script>
+</head>
+<body class="screen">
+  <div id="map"></div>
+  <aside>
+    <div id="phase" class="muted"></div>
+    <div id="timer" class="timer">–:––</div>
+    <table>
+      <tbody id="table"></tbody>
+    </table>
+    <p id="hidden-scores" class="muted" hidden>Skóre je skryté, uvidíte ho na konci.</p>
+    <div id="sieges" class="big-sieges"></div>
+    <div id="announcement" class="announcement" hidden></div>
+    <div id="offline" class="offline" hidden>Není spojení se serverem</div>
+  </aside>
+</body>
+</html>

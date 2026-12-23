@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16181d">
+  <title>Výběr týmu – Grafovka</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/index.js"></script>
+</head>
+<body>
+  <main class="narrow">
+    <h1 class="logo">Grafovka</h1>
+    <label class="nickname">Přezdívka
+      <input id="name" maxlength="30" autocomplete="nickname" placeholder="Nepovinná, uvidí ji ostatní ve zprávách">
+    </label>
+    <p id="intro" class="center muted">Vyber si svůj tým</p>
+    <div id="teams" class="stack"></div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <hr>
+    <div class="stack">
+      <a class="button" href="/rules">Pravidla</a>
+      <a class="button" href="/stats">Statistiky</a>
+      <a class="button" id="feedback" hidden>Zpětná vazba</a>
+      <a class="button" href="/admin">Admin</a>
+    </div>
+  </main>
+  <dialog id="password-dialog">
+    <form id="password-form" class="stack">
+      <h2 id="password-title"></h2>
+      <label>Heslo týmu
+        <input id="password" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      </label>
+      <p id="password-error" class="error" role="alert" hidden></p>
+      <button class="button primary">Vstoupit</button>
+      <button id="password-close" class="button" type="button">Zpět</button>
+      <p class="muted">Heslo ti řeknou organizátoři.</p>
+    </form>
+  </dialog>
+</body>
+</html>

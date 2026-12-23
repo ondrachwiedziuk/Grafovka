@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16181d">
+  <title>Statistiky – Grafovka</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <script src="/static/vendor/leaflet.js" defer></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/stats.js"></script>
+</head>
+<body class="app scroll">
+  <main class="wide">
+    <h1>Statistiky</h1>
+    <label id="archive-label" class="archive" hidden>Hra
+      <select id="archive"><option value="0">Aktuální</option></select>
+    </label>
+    <p id="empty" class="panel" hidden>Hra ještě nezačala, zatím tu nic není.</p>
+    <div id="content" hidden>
+      <section class="panel">
+        <h2>Body během hry</h2>
+        <div id="chart" class="chart"></div>
+      </section>
+      <section class="panel">
+        <h2>Zabití během hry</h2>
+        <div class="rooms">
+          <button id="show-kills" type="button">Kolik zabili</button>
+          <button id="show-deaths" type="button">Kolikrát zemřeli</button>
+        </div>
+        <p id="kill-note" class="muted"></p>
+        <div id="kill-chart" class="chart"></div>
+      </section>
+      <section class="panel">
+        <div class="player">
+          <button id="play" class="button primary" type="button">Přehrát</button>
+          <input id="time" type="range" min="0" value="0" step="1" aria-label="Čas hry">
+          <output id="time-label">0:00</output>
+        </div>
+        <label class="speed">Rychlost
+          <select id="speed">
+            <option value="30">30×</option>
+            <option value="60" selected>60× (minuta za sekundu)</option>
+            <option value="180">180×</option>
+          </select>
+        </label>
+        <div id="map" class="replay"></div>
+      </section>
+      <section class="panel">
+        <h2>Pořadí v čase <span id="table-time">0:00</span></h2>
+        <table>
+          <thead><tr><th></th><th>Tým</th><th class="num">Body</th><th class="num">Stanoviště</th><th class="num">Zabití</th><th class="num">Oživení</th></tr></thead>
+          <tbody id="table"></tbody>
+        </table>
+      </section>
+    </div>
+    <section id="export" class="panel">
+      <h2>Export</h2>
+      <p class="muted">Záznam hry: kdo, kdy a kde naskenoval kód.</p>
+      <a id="export-link" class="button" href="/api/export" download="event.json">Stáhnout event.json</a>
+    </section>
+  </main>
+  <nav id="nav"></nav>
+</body>
+</html>

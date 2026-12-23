@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16181d">
+  <title>Admin – Grafovka</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <script src="/static/vendor/leaflet.js" defer></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/vendor/qrcode.js" defer></script>
+  <script type="module" src="/static/admin.js"></script>
+</head>
+<body class="app scroll">
+  <main id="login" class="narrow" hidden>
+    <h1>Admin</h1>
+    <form id="login-form" class="stack">
+      <label>Heslo <input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="button primary">Přihlásit</button>
+      <a class="button" href="/">Zpět</a>
+    </form>
+  </main>
+
+  <header id="header" hidden>
+    <strong>Admin</strong>
+    <span id="timer" class="timer" role="timer">–:––</span>
+  </header>
+  <main id="admin" class="wide" hidden>
+    <section data-panel="game">
+      <div class="panel">
+        <h2 id="phase"></h2>
+        <p id="backup-error" class="error" role="alert" hidden>Zálohování selhalo, podívej se do logu serveru!</p>
+        <ol id="scores" class="scores"></ol>
+        <div id="sieges"></div>
+        <p id="scores-status" class="muted"></p>
+        <div class="row">
+          <button id="pause" class="button" type="button"></button>
+          <button id="scores-toggle" class="button" type="button"></button>
+          <a class="button" href="/screen" target="_blank">Otevřít plátno</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-panel="chat">
+      <div id="rooms" class="rooms"></div>
+      <p id="room-note" class="room-note muted"></p>
+      <ol id="messages" class="messages panel"></ol>
+      <form id="message-form" class="compose">
+        <input id="text" maxlength="500" autocomplete="off" placeholder="Zpráva od organizátorů" aria-label="Zpráva" required>
+        <button class="button primary">Odeslat</button>
+      </form>
+    </section>
+
+    <section data-panel="log">
+      <div class="panel">
+        <p id="log-count" class="muted"></p>
+        <label class="check"><input id="log-suspicious" type="checkbox"> Jen dál než 10 m od stanoviště</label>
+      </div>
+      <div id="log-list" class="list panel"></div>
+    </section>
+
+    <div id="sections" class="rooms" hidden>
+      <button type="button" data-section="setup">Obecné</button>
+      <button type="button" data-section="teams">Týmy</button>
+      <button type="button" data-section="nodes">Mapa</button>
+      <button type="button" data-section="labels">Štítky</button>
+    </div>
+
+    <section data-panel="setup">
+      <div class="panel">
+        <h2>Kontrola před hrou</h2>
+        <ul id="problems" class="problems"></ul>
+      </div>
+      <form id="schedule" class="panel stack">
+        <h2>Čas hry</h2>
+        <label>Začátek <input id="start" type="datetime-local"></label>
+        <label>Délka v minutách <input id="duration" type="number" min="1" max="2880" required></label>
+        <button class="button primary">Uložit</button>
+      </form>
+      <div class="panel stack">
+        <h2>Nová hra a archiv</h2>
+        <p id="log-size" class="muted"></p>
+        <p id="backup" class="muted"></p>
+        <a class="button" href="/api/export" download="event.json">Stáhnout event.json</a>
+        <button id="reset" class="button danger" type="button">Archivovat hru a začít od nuly</button>
+        <button id="delete-game" class="button danger" type="button">Smazat hru bez archivace</button>
+        <div id="archives" class="list"></div>
+      </div>
+    </section>
+
+    <section data-panel="teams">
+      <p class="lock panel" hidden></p>
+      <div id="team-list" class="list panel"></div>
+      <form id="team-form" class="panel stack">
+        <h2 id="team-title"></h2>
+        <label>Název <input id="team-name" maxlength="40" required></label>
+        <label>Barva <input id="team-color" type="color"></label>
+        <label>Základna <select id="team-base"></select></label>
+        <label>Heslo pro vstup do týmu
+          <input id="team-password" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Bez hesla vstoupí kdokoli">
+        </label>
+        <button id="team-generate" class="button" type="button">Vymyslet heslo</button>
+        <div class="row">
+          <button class="button primary">Uložit</button>
+          <button id="team-cancel" class="button" type="button">Zrušit</button>
+          <button id="team-delete" class="button danger" type="button">Smazat</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-panel="nodes">
+      <p class="lock panel" hidden></p>
+      <div class="row">
+        <button id="node-new" class="button" type="button">Nové stanoviště</button>
+        <button id="edge-mode" class="button" type="button" aria-pressed="false">Upravit hrany</button>
+      </div>
+      <p id="map-hint" class="hint" aria-live="polite"></p>
+      <div id="map" class="admin-map"></div>
+      <form id="node-form" class="panel stack" hidden>
+        <h2 id="node-title"></h2>
+        <label>Název <input id="node-name" maxlength="60" required></label>
+        <div class="row">
+          <label>Šířka <input id="node-lat" inputmode="decimal" placeholder="50.0875" required></label>
+          <label>Délka <input id="node-lon" inputmode="decimal" placeholder="14.4213" required></label>
+        </div>
+        <button id="node-gps" class="button" type="button">Použít moji polohu</button>
+        <p class="muted">Polohu lze vybrat i klepnutím do mapy. Po přejmenování je potřeba nový štítek.</p>
+        <div class="row">
+          <button class="button primary">Uložit</button>
+          <button id="node-cancel" class="button" type="button">Zrušit</button>
+          <button id="node-delete" class="button danger" type="button">Smazat</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-panel="labels">
+      <div class="panel stack">
+        <h2>Tiskárna</h2>
+        <p id="printer-status" class="muted"></p>
+        <div class="row">
+          <button id="printer-connect" class="button" type="button">Vybrat tiskárnu</button>
+          <button id="print-all" class="button" type="button">Vytisknout vše</button>
+        </div>
+      </div>
+      <div id="label-list" class="list panel"></div>
+    </section>
+  </main>
+  <nav id="nav" hidden>
+    <a href="#game" data-tab="game">Hra</a>
+    <a href="#chat" data-tab="chat">Zprávy<span class="badge" data-badge hidden></span></a>
+    <a href="#log" data-tab="log">Záznam</a>
+    <a href="#setup" data-tab="setup">Příprava<span id="problem-count" class="badge warn" title="Kontrola před hrou" hidden></span></a>
+    <a href="/">Domů</a>
+  </nav>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <dialog id="entry-dialog">
+    <h2 id="entry-title"></h2>
+    <p id="entry-detail" class="muted"></p>
+    <h3>Co se změní smazáním</h3>
+    <div id="entry-effect" class="effect"></div>
+    <div class="row">
+      <button id="entry-delete" class="button danger" type="button">Smazat sken</button>
+      <button id="entry-close" class="button" type="button">Zavřít</button>
+    </div>
+  </dialog>
+  <dialog id="label-dialog">
+    <div class="label-preview"><canvas id="label-canvas"></canvas></div>
+    <div class="row">
+      <button id="label-print" class="button primary" type="button">Vytisknout</button>
+      <a id="label-download" class="button">Stáhnout PNG</a>
+      <button id="label-close" class="button" type="button">Zavřít</button>
+    </div>
+  </dialog>
+</body>
+</html>

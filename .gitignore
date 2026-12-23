@@ -1,0 +1,11 @@
+# Secrets: passwords and the key for codes of nodes. Start from config.example.json.
+/config.json
+
+# The current game with passwords of teams, written by the admin page. See game.example.json.
+/game.json
+/backups/
+
+# Unfinished writes, and the built program.
+/.grafovka-*
+/grafovka
+*.test

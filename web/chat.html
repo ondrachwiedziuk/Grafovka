@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16181d">
+  <title>Zprávy – Grafovka</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/chat.js"></script>
+</head>
+<body class="app">
+  <header id="header">
+    <strong id="team-name"></strong>
+    <span id="timer" class="timer" role="timer">–:––</span>
+  </header>
+  <div id="offline" class="offline" hidden>Není spojení se serverem, zkouším to znovu…</div>
+  <div class="rooms" id="rooms"></div>
+  <p id="room-note" class="room-note muted"></p>
+  <ol id="messages" class="messages" aria-live="polite"></ol>
+  <form id="message-form" class="compose">
+    <input id="text" maxlength="500" autocomplete="off" placeholder="Zpráva" aria-label="Zpráva" required>
+    <button class="button primary">Odeslat</button>
+  </form>
+  <p class="room-note"><span id="name-label" class="muted"></span> <button id="rename" type="button" class="small">Změnit</button></p>
+  <nav id="nav"></nav>
+
+  <dialog id="name-dialog">
+    <form id="name-form" class="stack">
+      <label>Přezdívka
+        <input id="name" maxlength="30" autocomplete="nickname" required>
+      </label>
+      <button class="button primary">Uložit</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>

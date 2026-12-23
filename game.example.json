@@ -1,0 +1,85 @@
+{
+  "start": null,
+  "duration_minutes": 60,
+  "hide_scores": false,
+  "teams": [
+    {
+      "id": 1,
+      "name": "Červení",
+      "color": "#DC143C",
+      "base_id": 1,
+      "password": "priklad"
+    },
+    {
+      "id": 2,
+      "name": "Modří",
+      "color": "#6495ED",
+      "base_id": 6,
+      "password": "ukazka"
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Základna červených",
+      "lat": 50.0958,
+      "lon": 14.4128,
+      "neighbors": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Fontána",
+      "lat": 50.0966,
+      "lon": 14.4147,
+      "neighbors": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Lavička",
+      "lat": 50.0949,
+      "lon": 14.415,
+      "neighbors": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Starý dub",
+      "lat": 50.0957,
+      "lon": 14.4172,
+      "neighbors": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Vyhlídka",
+      "lat": 50.0971,
+      "lon": 14.4178,
+      "neighbors": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Základna modrých",
+      "lat": 50.0962,
+      "lon": 14.4201,
+      "neighbors": [
+        4,
+        5
+      ]
+    }
+  ]
+}

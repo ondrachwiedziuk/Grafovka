@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16181d">
+  <title>Mapa – Grafovka</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <script src="/static/vendor/leaflet.js" defer></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/vendor/html5-qrcode.min.js" defer></script>
+  <script type="module" src="/static/map.js"></script>
+</head>
+<body class="app">
+  <header id="header">
+    <strong id="team-name"></strong>
+    <span id="timer" class="timer" role="timer">–:––</span>
+  </header>
+  <div id="offline" class="offline" hidden>Není spojení se serverem, zkouším to znovu…</div>
+  <ol id="scores" class="scores" aria-label="Skóre"></ol>
+  <div class="map-wrap">
+    <div id="map"></div>
+    <button id="locate" class="locate" type="button" aria-label="Ukázat moji polohu" title="Moje poloha">◎</button>
+    <div id="paused" class="paused" hidden>Hra je pozastavená</div>
+    <button id="announcement" type="button" class="announcement" hidden></button>
+    <div id="result" class="result" role="alert" hidden></div>
+  </div>
+  <section id="sieges" class="sieges" aria-label="Probíhající obléhání"></section>
+  <div id="waiting" class="offline" role="status" hidden>Není signál. Sken čeká na odeslání, nech stránku otevřenou.</div>
+  <div class="actions">
+    <button id="scan" class="button primary" type="button">Skenovat QR</button>
+    <button id="manual" class="button" type="button">Zadat kód</button>
+  </div>
+  <nav id="nav"></nav>
+
+  <dialog id="scanner">
+    <div id="reader"></div>
+    <p id="scanner-status" class="center">Namiř kameru na QR kód stanoviště.</p>
+    <div class="row">
+      <button id="scanner-manual" class="button" type="button">Zadat ručně</button>
+      <button id="scanner-close" class="button" type="button">Zavřít</button>
+    </div>
+  </dialog>
+  <dialog id="killer-dialog">
+    <h2>Jsi oživen!</h2>
+    <p>Uvaž si pásku a zpátky do hry. Který tým tě zabil?</p>
+    <div id="killers" class="stack"></div>
+    <p class="muted">Jen do statistik, na body to nemá vliv.</p>
+  </dialog>
+  <dialog id="manual-dialog">
+    <form id="manual-form" class="stack">
+      <label>Kód ze štítku (6 znaků)
+        <input id="code" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="001A2B" required>
+      </label>
+      <div class="row">
+        <button class="button primary">Odeslat</button>
+        <button id="manual-close" class="button" type="button">Zavřít</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
