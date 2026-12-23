@@ -3,6 +3,7 @@
 
 # The current game with passwords of teams, written by the admin page. See game.example.json.
 /game.json
+/game-*.json
 /backups/
 
 # Unfinished writes, and the built program.

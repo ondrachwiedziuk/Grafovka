@@ -10,7 +10,6 @@ Každý hráč potřebuje mobilní telefon s touto webovou aplikací a pásku z 
 
 - Hra trvá **90 minut**.
 - Adresa aplikace: TODO
-- Organizátor se nachází v jídelně.
 
 ## Herní plocha a bezpečnost
 
