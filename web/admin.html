@@ -114,9 +114,19 @@
       <div class="row">
         <button id="node-new" class="button" type="button">Nové stanoviště</button>
         <button id="edge-mode" class="button" type="button" aria-pressed="false">Upravit hrany</button>
+        <button id="area-mode" class="button" type="button" aria-pressed="false">Herní oblast</button>
       </div>
       <p id="map-hint" class="hint" aria-live="polite"></p>
       <div id="map" class="admin-map"></div>
+      <form id="area-form" class="panel stack" hidden>
+        <h2>Herní oblast</h2>
+        <p class="muted">Kde se mají hráči pohybovat. Na mapě je pod grafem jako poloprůhledná červená plocha. Nemusí být nastavená.</p>
+        <div class="row">
+          <button class="button primary">Uložit</button>
+          <button id="area-cancel" class="button" type="button">Zrušit</button>
+          <button id="area-delete" class="button danger" type="button">Smazat</button>
+        </div>
+      </form>
       <form id="node-form" class="panel stack" hidden>
         <h2 id="node-title"></h2>
         <label>Název <input id="node-name" maxlength="60" required></label>

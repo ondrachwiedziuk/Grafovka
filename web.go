@@ -109,6 +109,7 @@ func (a *App) handler(ctx context.Context) http.Handler {
 	admin("PUT /api/admin/nodes/{id}", a.putNode)
 	admin("DELETE /api/admin/nodes/{id}", a.deleteNode)
 	admin("POST /api/admin/edges", a.toggleEdge)
+	admin("PUT /api/admin/area", a.putArea)
 
 	return http.NewCrossOriginProtection().Handler(headers(mux))
 }
@@ -637,6 +638,20 @@ func (a *App) deleteNode(r *http.Request) error {
 				g.Teams[i].BaseID = 0
 			}
 		}
+		return nil
+	})
+}
+
+// putArea sets the play area; no corners remove it.
+func (a *App) putArea(r *http.Request) error {
+	in, err := decode[struct {
+		Corners [][2]float64 `json:"corners"`
+	}](r)
+	if err != nil {
+		return err
+	}
+	return a.edit(r.Context(), func(g *Game) error {
+		g.PlayArea = in.Corners
 		return nil
 	})
 }

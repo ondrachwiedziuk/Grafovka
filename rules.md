@@ -1,14 +1,14 @@
 # Pravidla
 
-Hráči jsou rozděleni do 5 týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Hra trvá 60 minut, vítězí tým s nejvyšším počtem bodů na konci.
+Hráči jsou rozděleni do několika týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Hra trvá 60 minut, vítězí tým s nejvyšším počtem bodů na konci.
 
-Vybavení každého hráče se skládá z mobilního telefonu s webovou aplikací na adrese game.matfyzak.cz, pěnového meče a pásky z krepového papíru.
+Vybavení každého hráče se skládá z mobilního telefonu s webovou aplikací na adrese TODO, pěnového meče a pásky z krepového papíru.
 
 Členové každého týmu začínají hru na svém stanovišti, kde si uvážou pásku v barvě svého týmu kolem paže mezi ramenem a loktem. Páska jen ukazuje, ke kterému týmu hráč patří, a musí být po celou dobu hry vidět. V souboji se nestrhává. Když spadne, hráč o život nepřijde, ale co nejdřív si ji znovu uváže. Začátek hry oznamuje aplikace v okně daného týmu.
 
 ## Herní plocha a bezpečnost
 
-Hra probíhá v areálu Albeře. Pokud se ocitnete na silnici, jste mimo herní plán. Je zakázáno se pohybovat jinde než v herní ploše. Na herním plánu je spousta kořenů, větví a ostružiní, takže při hraní si dávejte pozor, ať se nezraníte. Dodržujte pravidlo NK.
+Herní plán je definován červeným polygonem na mapě. Je zakázáno se pohybovat jinde než v herní ploše. Dodržujte pravidlo NK.
 
 Na herní ploše se nachází stanoviště s kódy, jakožto i základny jednotlivých týmů, které jsou propojeny pomocí hran v aplikaci. Každý tým má svoji základnu. Základny cizích týmů nejde dobývat, slouží především k oživování členů daného týmu. Ostatní stanoviště však již dobývat lze. Stanoviště se skládá z nálepky, která obsahuje název stanoviště, QR nebo Aztec kód a kód pro ruční zadávání. Tuto nálepku nijak nezakrývejte ani neodstraňujte. Název stanoviště zobrazíte v aplikaci kliknutím na příslušný bod na mapě a dost často slouží jako upřesnění polohy.
 
@@ -43,19 +43,19 @@ Oblečení a batoh se počítají jako část těla, kterou zakrývají. Kdo si 
 
 - Úder do dlaně, prstů nebo chodidla, pokud se jimi hráč schválně nekryl.
 - Bodnutí. Je navíc zakázané.
-- Úder do meče, a to ani když z něj čepel sklouzne na tělo. Teprve další úder může být zásah.
+- Úder do meče.
 - Lehké škrtnutí, otření o oblečení nebo přiložení čepele k tělu bez úderu. Výjimkou je hráč s telefonem v ruce.
 - Úder jílcem, rukou nebo hozeným mečem. Takové údery jsou navíc zakázané.
 - Úder od spoluhráče.
 - Úder od hráče, který je mrtvý nebo se právě stahuje po zásahu.
 - Úder do hráče, který je mrtvý, stahuje se po zásahu nebo leží na zemi.
-- Úder do **hlavy, krku nebo rozkroku**. Takový úder je zakázaný, ale nikdo při něm o život nepřijde. Schválně nastavovat tato místa úderu je také zakázané.
+- Úder do **hlavy, krku nebo rozkroku**. Takový úder je zakázaný. Schválně nastavovat tato místa úderu je také zakázané.
 
 ### Co dělat po zásahu
 
 1. Nahlas řekněte „Zásah“ a kolik životů vám zbývá, například „Zásah, zbývají dva“.
 2. Zvedněte meč nad hlavu a ustupte aspoň 3 kroky od všech soupeřů.
-3. Nahlas napočítejte do pěti. Pak skloňte meč a můžete znovu bojovat.
+3. Nahlas napočítejte do tří. Pak skloňte meč a můžete znovu bojovat.
 
 Dokud máte meč nad hlavou, nikdo na vás nesmí útočit, bránit vám v ústupu ani jít za vámi. Vy zatím nesmíte útočit, krýt spoluhráče ani skenovat kódy.
 
@@ -77,8 +77,8 @@ Bojovat se smí i přímo u stanovišť a základen. Na toho, kdo **drží v ruc
 
 - Čepel mu jen zlehka přiložte na trup, paži nebo nohu. Takový dotek je platný zásah a hráč přijde o život jako při každém jiném.
 - Sekat do něj je zakázané a takový úder zásah není. Do ruky s telefonem ani do telefonu nemiřte vůbec.
-- Kdo drží telefon, smí se krýt mečem nebo utéct, ale nesmí útočit. Nejdřív musí telefon schovat.
-- Po zásahu platí totéž co jindy: ustoupit, napočítat do pěti a teprve pak znovu skenovat.
+- Kdo drží telefon, se nesmí krýt ani útočit, je v danou chvíli bezbranný. Nejdřív musí telefon schovat.
+- Po zásahu platí totéž co jindy: ustoupit, napočítat do tří a teprve pak znovu skenovat.
 
 ### Bezpečnost v souboji
 

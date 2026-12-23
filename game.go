@@ -17,7 +17,7 @@ import (
 type Game struct {
 	Start    *time.Time   `json:"start"` // nil until the admin sets it
 	Duration int          `json:"duration_minutes"`
-	PlayArea [][2]float64 `json:"play_area,omitempty"` // optional polygon of [lat, lon]
+	PlayArea [][2]float64 `json:"play_area,omitempty"` // where players should stay, an optional polygon of [lat, lon]
 	// HideScores hides points, statistics and the log from players, but not the map.
 	HideScores bool    `json:"hide_scores"`
 	Pauses     []Pause `json:"pauses,omitempty"`
@@ -51,6 +51,7 @@ type Node struct {
 const (
 	maxNodeID   = 999     // the id has three digits in the code
 	maxDuration = 48 * 60 // minutes
+	maxCorners  = 200     // of the play area
 )
 
 var colorPattern = regexp.MustCompile(`^#[0-9A-Fa-f]{6}$`)
@@ -109,6 +110,7 @@ func (g *Game) clone() *Game {
 	c.Teams = slices.Clone(g.Teams)
 	c.Nodes = slices.Clone(g.Nodes)
 	c.Pauses = slices.Clone(g.Pauses)
+	c.PlayArea = slices.Clone(g.PlayArea)
 	for i := range c.Nodes {
 		c.Nodes[i].Neighbors = slices.Clone(c.Nodes[i].Neighbors)
 	}
@@ -201,6 +203,23 @@ func (g *Game) bases() map[int]int {
 	return b
 }
 
+func validPlace(lat, lon float64) bool {
+	return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180
+}
+
+// inArea says if the place is in the play area, which has to be set. It counts how many sides
+// are crossed on the way from the place to the east.
+func (g *Game) inArea(lat, lon float64) bool {
+	in := false
+	for i, a := range g.PlayArea {
+		b := g.PlayArea[(i+1)%len(g.PlayArea)]
+		if (a[0] > lat) != (b[0] > lat) && lon < a[1]+(lat-a[0])/(b[0]-a[0])*(b[1]-a[1]) {
+			in = !in
+		}
+	}
+	return in
+}
+
 // normalize tidies the game up and checks it. Errors are shown to the admin, hence in Czech.
 func (g *Game) normalize() error {
 	if g.Duration < 1 || g.Duration > maxDuration {
@@ -210,6 +229,14 @@ func (g *Game) normalize() error {
 		last := i == len(g.Pauses)-1
 		if (p.To == nil && !last) || (p.To != nil && p.To.Before(p.From)) || (i > 0 && p.From.Before(*g.Pauses[i-1].To)) {
 			return userErrorf("Pauzy hry nejdou po sobě.")
+		}
+	}
+	if n := len(g.PlayArea); n != 0 && (n < 3 || n > maxCorners) {
+		return userErrorf("Herní oblast musí mít 3 až %d rohů, nebo žádný.", maxCorners)
+	}
+	for _, c := range g.PlayArea {
+		if !validPlace(c[0], c[1]) {
+			return userErrorf("Herní oblast má neplatné souřadnice.")
 		}
 	}
 	if g.Teams == nil {
@@ -230,7 +257,7 @@ func (g *Game) normalize() error {
 			return userErrorf("Stanoviště s ID %d je tu dvakrát.", n.ID)
 		case n.Name == "" || len([]rune(n.Name)) > 60:
 			return userErrorf("Název stanoviště musí mít 1 až 60 znaků.")
-		case !(n.Lat >= -90 && n.Lat <= 90 && n.Lon >= -180 && n.Lon <= 180):
+		case !validPlace(n.Lat, n.Lon):
 			return userErrorf("Stanoviště %s má neplatné souřadnice.", n.Name)
 		}
 		nodes[n.ID] = n

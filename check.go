@@ -75,6 +75,9 @@ func problems(g *Game, events int, now time.Time, baseURL string) []string {
 		if bases[n.ID] == 0 && !reached[n.ID] {
 			add("Na stanoviště %s se nedostane žádný tým.", n.Name)
 		}
+		if len(g.PlayArea) > 0 && !g.inArea(n.Lat, n.Lon) {
+			add("Stanoviště %s je mimo herní oblast.", n.Name)
+		}
 		key := strings.ToLower(n.Name)
 		if names[key] {
 			add("Název %s má víc stanovišť.", n.Name)

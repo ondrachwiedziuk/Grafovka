@@ -283,6 +283,7 @@ func TestMapLock(t *testing.T) {
 		{"DELETE", "/api/admin/nodes/3", ""},
 		{"POST", "/api/admin/edges", `{"a":1,"b":3}`},
 		{"POST", "/api/admin/edges", `{"a":1,"b":2}`},
+		{"PUT", "/api/admin/area", `{"corners":[[49,14],[49,16],[51,15]]}`},
 		{"PUT", "/api/admin/teams/1", `{"name":"Red","color":"#FF0000","base_id":2}`},
 		{"POST", "/api/admin/teams", `{"name":"New","color":"#FF0000","base_id":2}`},
 		{"DELETE", "/api/admin/teams/1", ""},
@@ -472,7 +473,7 @@ func TestAdmin(t *testing.T) {
 	e := newEnv(t)
 	for _, r := range [][2]string{{"GET", "/api/admin/game"}, {"PUT", "/api/admin/schedule"}, {"PUT", "/api/admin/scores"}, {"POST", "/api/admin/teams"},
 		{"PUT", "/api/admin/teams/1"}, {"DELETE", "/api/admin/teams/1"}, {"POST", "/api/admin/nodes"}, {"PUT", "/api/admin/nodes/1"},
-		{"DELETE", "/api/admin/nodes/1"}, {"POST", "/api/admin/edges"}, {"POST", "/api/admin/archive"}, {"DELETE", "/api/admin/archive/1"}, {"PUT", "/api/admin/pause"},
+		{"DELETE", "/api/admin/nodes/1"}, {"POST", "/api/admin/edges"}, {"PUT", "/api/admin/area"}, {"POST", "/api/admin/archive"}, {"DELETE", "/api/admin/archive/1"}, {"PUT", "/api/admin/pause"},
 		{"GET", "/api/admin/log"}, {"DELETE", "/api/admin/log"}, {"GET", "/api/admin/log/1/effect"}, {"DELETE", "/api/admin/log/1"},
 		{"GET", "/api/admin/messages"}, {"POST", "/api/admin/messages"}, {"DELETE", "/api/admin/messages/1"}} {
 		if status, _ := e.do(r[0], r[1], "{}"); status != 401 {
@@ -901,6 +902,13 @@ func TestProblems(t *testing.T) {
 	contains("stanoviště D se nedostane", 0, at(0), func(g *Game) { g.Nodes[2].Neighbors, g.Nodes[4].Neighbors = []int{2, 6}, nil })
 	contains("víc stanovišť", 0, at(0), func(g *Game) { g.Nodes[2].Name = "b" })
 	contains("méně než 10 m", 0, at(0), func(g *Game) { g.Nodes[2].Lat = g.Nodes[1].Lat })
+	square := [][2]float64{{49, 14}, {49, 16}, {50.0015, 16}, {50.0015, 14}}
+	contains("C je mimo herní oblast", 0, at(0), func(g *Game) { g.PlayArea = square })
+	inside := g.clone()
+	inside.PlayArea = [][2]float64{{49, 14}, {49, 16}, {51, 16}, {51, 14}}
+	if got := problems(inside, 0, at(-60), "https://x"); len(got) != 0 {
+		t.Errorf("nodes in the area have problems: %q", got)
+	}
 	contains("podobné barvy", 0, at(0), func(g *Game) { g.Teams[1].Color = "#FF1010" })
 	contains("podobná bílé", 0, at(0), func(g *Game) { g.Teams[1].Color = "#FAFAFA" })
 }
@@ -1073,6 +1081,46 @@ func TestConfig(t *testing.T) {
 	for _, more := range []string{`,"code_type":"Aztec"`, `,"codetype":"qr"`} {
 		if _, err := load(more); err == nil {
 			t.Error("accepted:", more)
+		}
+	}
+}
+
+func TestPlayArea(t *testing.T) {
+	e := newEnv(t)
+	e.now = at(-60) // the map is locked during the game
+	admin := e.login()
+	const area = `[[49,14],[49,16],[51,15]]`
+	set := func(want int, corners string) {
+		t.Helper()
+		if status, body := e.as(admin, "PUT", "/api/admin/area", `{"corners":`+corners+`}`); status != want {
+			t.Fatal(corners, status, body)
+		}
+	}
+	shown := func() bool {
+		_, body := e.do("GET", "/api/game", "")
+		return strings.Contains(body, `"play_area":`+area)
+	}
+	set(200, area)
+	if saved, err := loadGame(e.app.gamePath); !shown() || err != nil || len(saved.PlayArea) != 3 {
+		t.Error("the area is not saved and shown to players", err)
+	}
+	for _, bad := range []string{`[[49,14],[49,16]]`, `[[49,14],[49,16],[91,15]]`, `[[49,14],[49,16],[51,181]]`, `"x"`, `[` + strings.Repeat(`[1,1],`, maxCorners) + `[1,1]]`} {
+		set(400, bad)
+	}
+	if !shown() {
+		t.Error("a wrong area replaced the good one")
+	}
+	set(200, `[]`)
+	if _, body := e.do("GET", "/api/game", ""); strings.Contains(body, "play_area") {
+		t.Error("the area is not removed")
+	}
+}
+
+func TestInArea(t *testing.T) {
+	g := &Game{PlayArea: [][2]float64{{0, 0}, {0, 10}, {10, 10}, {10, 6}, {4, 6}, {4, 4}, {10, 4}, {10, 0}}} // like U
+	for place, want := range map[[2]float64]bool{{2, 5}: true, {8, 2}: true, {8, 8}: true, {8, 5}: false, {11, 2}: false, {-1, 5}: false, {5, -1}: false, {5, 11}: false} {
+		if g.inArea(place[0], place[1]) != want {
+			t.Error(place, !want)
 		}
 	}
 }
