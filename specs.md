@@ -201,7 +201,7 @@ sieges, and the buttons **Skenovat kód** and **Zadat kód**.
 | large node with a green outline | own base |
 | large node with a red outline | base of another team |
 | thick blinking outline | siege, in the color of the attacker |
-| red half-transparent polygon | the play area, where players should stay; only if it is set |
+| light violet polygon | the play area, where players should stay; only if it is set |
 | colored edge | both ends belong to the same team |
 | blue dot with a circle | position of the player and its accuracy |
 
