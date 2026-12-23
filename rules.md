@@ -8,7 +8,7 @@ Každý hráč potřebuje mobilní telefon s touto webovou aplikací a pásku z 
 
 ## Herní plocha a bezpečnost
 
-Hraje se jen na herní ploše, jinde je zakázáno se pohybovat. Pokud ji organizátoři vyznačili, je na mapě v aplikaci jako červená oblast. Jinak ji vymezí před začátkem hry. Dávejte pozor na terén, ať se nezraníte. Dodržujte pravidlo NK.
+Hraje se jen na herní ploše, jinde je zakázáno se pohybovat. Pokud ji organizátoři vyznačili, je na mapě v aplikaci jako fialová oblast. Jinak ji vymezí před začátkem hry. Dávejte pozor na terén, ať se nezraníte. Dodržujte pravidlo NK.
 
 Na herní ploše se nachází stanoviště s kódy, jakožto i základny jednotlivých týmů, které jsou propojeny pomocí hran v aplikaci. Každý tým má svoji základnu. Základny cizích týmů nejde dobývat, slouží především k oživování členů daného týmu. Ostatní stanoviště však již dobývat lze. Stanoviště se skládá z nálepky, která obsahuje název stanoviště, QR nebo Aztec kód a kód pro ruční zadávání. Tuto nálepku nijak nezakrývejte ani neodstraňujte. Název stanoviště zobrazíte v aplikaci kliknutím na příslušný bod na mapě a dost často slouží jako upřesnění polohy.
 

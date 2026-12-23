@@ -38,7 +38,7 @@ export class GraphMap {
     this.bases = new Map(game.teams.filter((t) => t.base_id).map((t) => [t.base_id, t.id]));
     const position = new Map(game.nodes.map((n) => [n.id, [n.lat, n.lon]]));
 
-    this.area = L.polygon([], { pane: "area", color: "#dc2626", weight: 2, fillOpacity: 0.3, interactive: false }).addTo(this.layers);
+    this.area = L.polygon([], { pane: "area", color: "#7c5cd6", weight: 2, fillOpacity: 0.15, interactive: false }).addTo(this.layers);
     this.setArea(game.play_area);
     for (const n of game.nodes) {
       for (const other of n.neighbors.filter((id) => id > n.id)) {
