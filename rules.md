@@ -1,20 +1,20 @@
 # Pravidla
 
-Hráči jsou rozděleni do 5 týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Hra trvá 60 minut, vítězí tým s nejvyšším počtem bodů na konci.
+Hráči jsou rozděleni do několika týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Zbývající čas ukazuje aplikace a vítězí tým s nejvyšším počtem bodů na konci.
 
-Vybavení každého hráče se skládá z mobilního telefonu s webovou aplikací na adrese game.matfyzak.cz, a ruličky krepového papíru.
+Každý hráč potřebuje mobilní telefon s touto webovou aplikací a pásku z krepového papíru v barvě svého týmu. Pokud je potřeba ještě něco, je to v části Souboje.
 
-Členové každého týmu začínají hru na svém stanovišti, kde si uvážou pásek barvy svého týmu. Začátek hry oznamuje aplikace v okně daného týmu.
+Členové každého týmu začínají hru na své základně, kde si uvážou pásku kolem paže mezi ramenem a loktem. Začátek hry oznamuje aplikace.
 
 ## Herní plocha a bezpečnost
 
-Hra probíhá v areálu Albeře. Pokud se ocitnete na silnici, jste mimo herní plán. Je zakázáno se pohybovat jinde než v herní ploše. Na herním plánu je spousta kořenů, větví a ostružiní, takže při hraní si dávejte pozor, ať se nezraníte. Dodržujte pravidlo NK.
+Hraje se jen na herní ploše, jinde je zakázáno se pohybovat. Pokud ji organizátoři vyznačili, je na mapě v aplikaci jako červená oblast. Jinak ji vymezí před začátkem hry. Dávejte pozor na terén, ať se nezraníte. Dodržujte pravidlo NK.
 
-Na herní ploše se nachází stanoviště s QR kódy, jakožto i základny jednotlivých týmů, které jsou propojeny pomocí hran v aplikaci. Každý tým má svoji základnu. Základny cizích týmů nejde dobývat, slouží především k oživování členů daného týmu. Ostatní stanoviště však již dobývat lze. Stanoviště se skládá z nálepky, která obsahuje název stanoviště, QR kód a kód pro ruční zadávání. Tuto nálepku nijak nezakrývejte ani neodstraňujte. Název stanoviště zobrazíte v aplikaci kliknutím na příslušný bod na mapě a dost často slouží jako upřesnění polohy.
+Na herní ploše se nachází stanoviště s kódy, jakožto i základny jednotlivých týmů, které jsou propojeny pomocí hran v aplikaci. Každý tým má svoji základnu. Základny cizích týmů nejde dobývat, slouží především k oživování členů daného týmu. Ostatní stanoviště však již dobývat lze. Stanoviště se skládá z nálepky, která obsahuje název stanoviště, QR nebo Aztec kód a kód pro ruční zadávání. Tuto nálepku nijak nezakrývejte ani neodstraňujte. Název stanoviště zobrazíte v aplikaci kliknutím na příslušný bod na mapě a dost často slouží jako upřesnění polohy.
 
 ## Obsazování stanovišť
 
-Obsazování probíhá přes QR kód ve webové aplikaci. Hráč doběhne ke stanovišti a naskenuje jeho QR kód. Skenování lze provést 3 způsoby: naskenováním pomocí modulu ve webové aplikaci, naskenováním přes vlastní skenovací aplikaci, a ručním zadáním kódu. Tím začne obléhání stanoviště. Obléhat lze pouze stanoviště, které sousedí s územím spojeným se základnou daného týmu (tj. se souvislou komponentou navázanou na vlastní základnu). Během obléhání není potřeba, aby se hráč nacházel u QR kódu. Pokud ale tým během obléhání ztratí spojení stanoviště se svou základnou, obléhání se zruší.
+Obsazování probíhá přes kód ve webové aplikaci. Hráč doběhne ke stanovišti a naskenuje jeho kód. Skenování lze provést 3 způsoby: naskenováním pomocí modulu ve webové aplikaci, naskenováním přes vlastní skenovací aplikaci, a ručním zadáním kódu. Tím začne obléhání stanoviště. Obléhat lze pouze stanoviště, které sousedí s územím spojeným se základnou daného týmu (tj. se souvislou komponentou navázanou na vlastní základnu). Během obléhání není potřeba, aby se hráč nacházel u kódu. Pokud ale tým během obléhání ztratí spojení stanoviště se svou základnou, obléhání se zruší.
 
 Pokud během 1 minuty naskenuje stejné stanoviště jiný tým, obléhání se okamžitě přeruší a zahájí vlastní obléhání. Pokud daný tým území již vlastní, pouze se zruší obléhání. Jestliže tým obléhání udrží celou 1 minutu, stanoviště dobyje. Za dobytí získá tým 5 bodů.
 
@@ -32,7 +32,7 @@ Při soubojích je zvláště důležité dbát základního pravidla hry, tedy 
 
 Za stržení pásky může být považováno i její samovolné spadnutí (či případné nechtěné stržení spoluhráčem), a to zejména v důsledku souboje. Pokud hráči samovolně spadne páska, aniž by se účastnil jakéhokoliv souboje, má protihráč právo stejně jako v souboji nahlásit její spadnutí a hráče zajmout, avšak smí tak učinit pouze v případě, když by mohl za jinak nezměněných podmínek pásky-prostého hráče reálně napadnout, a absence pásky by tak mu znemožňovala jeho potenciální zajetí. Pokud hráči samovolně spadne páska, aniž by se účastnil jakéhokoliv souboje a není nahlášen protihráčem, má tento hráč právo si pásku znovu nasadit. Bez pásky však nesmí vědomě podnikat žádné akce vedoucí k hernímu prospěchu.
 
-Mrtvý hráč se následně odebere k základně svého týmu, kde si naskenuje QR kód základny a obnoví si svůj pásek, címž se oživí a vrátí do hry. Aplikace se ho přitom zeptá, který tým ho zabil. Počty zabití a oživení jsou vidět ve statistikách, na body nemají vliv. Do té doby má zvednutou ruku na znamení toho, že je mrtvý. Mrtvý hráč nesmí zahajovat, rušit obléhání ani jinak zasahovat do průběhu hry.
+Mrtvý hráč se následně odebere k základně svého týmu, kde si naskenuje kód základny a obnoví si svou pásku, čímž se oživí a vrátí do hry. Aplikace se ho přitom zeptá, který tým ho zabil. Počty zabití a oživení jsou vidět ve statistikách, na body nemají vliv. Do té doby má zvednutou ruku na znamení toho, že je mrtvý. Mrtvý hráč nesmí zahajovat, rušit obléhání ani jinak zasahovat do průběhu hry.
 
 ## Aplikace
 
@@ -46,4 +46,4 @@ Je zakázáno používat v průběhu hry jakýchkoliv vozidel, létajících str
 
 Ačkoliv kooperaci mezi teamy pravidla explicitně nezakazují, je vhodné se jí v zájmu dodržení ducha pravidel vyhnout.
 
-Veškeré spory, stížnosti hráčů a nejasnosti v pravidlech řeší organizátor hry. Stejně tak může upřesnit výklad pravidel, pokud hráčům není zřejmý. Organizátor se nachází v jídelně. V případě, že dojde krepový papír na základně, organizátor na vyžádání dodá další. Stejně tak ho kontaktujte, pokud dojde k poškození stanoviště.
+Veškeré spory, stížnosti hráčů a nejasnosti v pravidlech řeší organizátor hry. Stejně tak může upřesnit výklad pravidel, pokud hráčům není zřejmý. Kde ho během hry najdete, oznámí před začátkem, a vždy mu můžete napsat v aplikaci. V případě, že dojde krepový papír na základně, organizátor na vyžádání dodá další. Stejně tak ho kontaktujte, pokud dojde k poškození stanoviště.
