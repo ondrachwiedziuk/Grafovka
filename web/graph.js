@@ -38,9 +38,8 @@ export class GraphMap {
     this.bases = new Map(game.teams.filter((t) => t.base_id).map((t) => [t.base_id, t.id]));
     const position = new Map(game.nodes.map((n) => [n.id, [n.lat, n.lon]]));
 
-    if (game.play_area?.length >= 3) {
-      L.polygon(game.play_area, { pane: "area", color: "#4b5563", weight: 1, fillOpacity: 0.3, interactive: false }).addTo(this.layers);
-    }
+    this.area = L.polygon([], { pane: "area", color: "#dc2626", weight: 2, fillOpacity: 0.3, interactive: false }).addTo(this.layers);
+    this.setArea(game.play_area);
     for (const n of game.nodes) {
       for (const other of n.neighbors.filter((id) => id > n.id)) {
         const line = [position.get(n.id), position.get(other)];
@@ -60,10 +59,16 @@ export class GraphMap {
     if (!this.fitted) this.fit();
   }
 
+  // setArea draws the area where players should stay, a list of [lat, lon] or nothing.
+  setArea(corners) {
+    this.area.setLatLngs(corners || []);
+  }
+
   fit() {
     this.map.invalidateSize();
-    if (!this.game?.nodes.length || !this.map.getSize().x) return;
-    this.map.fitBounds(this.game.nodes.map((n) => [n.lat, n.lon]), { padding: [24, 24], maxZoom: 18 });
+    const places = [...this.game?.nodes.map((n) => [n.lat, n.lon]) || [], ...this.game?.play_area || []];
+    if (!places.length || !this.map.getSize().x) return;
+    this.map.fitBounds(places, { padding: [24, 24], maxZoom: 18 });
     this.fitted = true;
   }
 

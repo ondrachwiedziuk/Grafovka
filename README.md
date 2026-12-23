@@ -59,9 +59,8 @@ game.example.com {
 | `feedback_url` | optional link on the front page |
 | `code_type` | codes printed on labels: `qr` (default) or `aztec`, see [Labels](#labels) |
 
-Restart the application after changing any of `config.json` and `game.json` by hand. `game.json` may also have
-`"play_area": [[lat, lon], ...]`, a polygon drawn under the graph.
-Pauses of the game are there too, as `pauses`.
+Restart the application after changing any of `config.json` and `game.json` by hand. Pauses of the game are in
+`game.json` too, as `pauses`, and the optional area for players as `"play_area": [[lat, lon], ...]`.
 
 ## During the game
 

@@ -1,4 +1,5 @@
 import { $, PHASES, api, clockTime, el, listen, needsHttps, setBadge, showScores, showSieges, showTimer, swatch, toast } from "./common.js";
+import { AreaEditor } from "./area.js";
 import { GraphMap } from "./graph.js";
 import { Printer, drawLabel } from "./label.js";
 import { Log } from "./log.js";
@@ -92,7 +93,8 @@ function showTab(name) {
   if (name === "setup") showArchives();
   if (name === "nodes") {
     if (!graph) {
-      graph = new GraphMap($("#map"), { onNode: clickNode, onClick: setPlace });
+      graph = new GraphMap($("#map"), { onNode: clickNode, onClick: clickMap });
+      area = new AreaEditor(graph, hint);
       graph.setGame(game);
       if (state) graph.setState(state.nodes);
     }
@@ -130,12 +132,14 @@ function showLock() {
   for (const p of document.querySelectorAll(".lock")) {
     p.hidden = !locked;
     p.textContent = (["running", "paused"].includes(state.phase) ? "🔒 Hra běží" : "🔒 Existuje záznam hry (archivuj nebo smaž ho v části Příprava → Obecné)")
-      + ", takže stanoviště, hrany a základny teď nelze měnit.";
+      + ", takže stanoviště, hrany, základny a herní oblast teď nelze měnit.";
   }
-  $("#node-new").disabled = $("#edge-mode").disabled = $("#team-base").disabled = $("#team-delete").disabled = locked;
-  if (graph && locked && (edgeMode || editedNode !== null)) { // the game has just started
+  $("#team-base").disabled = $("#team-delete").disabled = locked;
+  $("#node-new").disabled = $("#edge-mode").disabled = $("#area-mode").disabled = locked || areaMode;
+  if (graph && locked && (edgeMode || areaMode || editedNode !== null)) { // the game has just started
     editNode(undefined);
     setEdgeMode(false);
+    setAreaMode(false);
   }
   if (graph) hint();
 }
@@ -157,6 +161,7 @@ function showGame(fresh) {
     : "Hráči vidí skóre, statistiky i záznam hry.";
   $("#scores-toggle").textContent = game.hide_scores ? "Zobrazit skóre hráčům" : "Skrýt skóre před hráči";
   graph?.setGame(game);
+  if (areaMode) area.show(); // what is not saved yet
   if (graph && !edgeMode && editedNode) graph.select(editedNode);
 }
 
@@ -316,6 +321,8 @@ $("#team-delete").onclick = () => {
 let editedNode = null; // null when the form is closed, 0 for a new node
 let edgeMode = false;
 let edgeStart = 0;
+let areaMode = false;
+let area; // AreaEditor
 let placeMarker;
 
 const nodeName = (id) => game.nodes.find((n) => n.id === id)?.name;
@@ -324,6 +331,9 @@ function hint() {
   let text = "Klepni na stanoviště, které chceš upravit.";
   if (state?.locked) {
     text = "";
+  } else if (areaMode) {
+    text = area.corners.length < 3 ? "Klepáním do mapy přidávej rohy oblasti, postupně po obvodu. Potřebuješ aspoň tři."
+      : "Rohy můžeš posouvat, klepnutím se odeberou. Další přidáš klepnutím do mapy, nebo tažením za střed strany.";
   } else if (edgeMode) {
     text = edgeStart ? `${nodeName(edgeStart)}: klepni na druhé stanoviště, hrana se přidá nebo odebere.` : "Klepni na první stanoviště hrany.";
   } else if (editedNode !== null) {
@@ -357,8 +367,19 @@ function setEdgeMode(on) {
   hint();
 }
 
+function setAreaMode(on) {
+  if (areaMode === on) return;
+  areaMode = on;
+  $("#area-mode").setAttribute("aria-pressed", on);
+  $("#area-form").hidden = !on;
+  $("#area-delete").hidden = !game.play_area;
+  if (on) area.open(game.play_area || []);
+  else area.close();
+  showLock();
+}
+
 async function clickNode(id) {
-  if (state?.locked) return;
+  if (state?.locked || areaMode) return;
   if (!edgeMode) return editNode(game.nodes.find((n) => n.id === id));
   if (!edgeStart || edgeStart === id) {
     edgeStart = edgeStart ? 0 : id;
@@ -371,6 +392,11 @@ async function clickNode(id) {
   await change("POST", "edges", { a, b: id }, `Hrana ${nodeName(a)} – ${nodeName(id)} ${removed ? "odebrána" : "přidána"}`);
   graph.select(edgeStart);
   hint();
+}
+
+function clickMap(place) {
+  if (areaMode) area.add(place);
+  else setPlace(place);
 }
 
 function setPlace({ lat, lng }) {
@@ -389,6 +415,20 @@ $("#edge-mode").onclick = () => {
   const on = !edgeMode;
   editNode(undefined);
   setEdgeMode(on);
+};
+$("#area-mode").onclick = () => {
+  editNode(undefined);
+  setEdgeMode(false);
+  setAreaMode(true);
+};
+$("#area-cancel").onclick = () => setAreaMode(false);
+$("#area-form").onsubmit = async (event) => {
+  event.preventDefault();
+  if (area.corners.length < 3) return toast("Oblast potřebuje aspoň tři rohy.");
+  if (await change("PUT", "area", { corners: area.corners })) setAreaMode(false);
+};
+$("#area-delete").onclick = async () => {
+  if (confirm("Smazat herní oblast?") && await change("PUT", "area", { corners: [] }, "Smazáno")) setAreaMode(false);
 };
 $("#node-cancel").onclick = () => editNode(undefined);
 $("#node-delete").onclick = async () => {

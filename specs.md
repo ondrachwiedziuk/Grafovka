@@ -141,7 +141,7 @@ scans, but not the live updates.
 | Place | Content | Written |
 |---|---|---|
 | `config.json` | listening address, public address, database, admin password, secret, link for feedback, type of codes on labels | by hand |
-| `game.json` | start, duration, pauses, hidden scores, teams with passwords, nodes with edges | by the admin page |
+| `game.json` | start, duration, pauses, hidden scores, teams with passwords, nodes with edges, play area | by the admin page |
 | `rules.md` | text of the rules page | by hand |
 | PostgreSQL | log, messages, archive, and a copy of teams and nodes | by the server |
 | `backups/` | snapshots of the current game | by the server |
@@ -199,6 +199,7 @@ sieges, and the buttons **Skenovat kód** and **Zadat kód**.
 | large node with a green outline | own base |
 | large node with a red outline | base of another team |
 | thick blinking outline | siege, in the color of the attacker |
+| red half-transparent polygon | the play area, where players should stay; only if it is set |
 | colored edge | both ends belong to the same team |
 | blue dot with a circle | position of the player and its accuracy |
 
@@ -295,7 +296,7 @@ the game starts.
 
 - **Kontrola před hrou** warns about: no start or one in the past; an old log; fewer than two teams; an empty map; hidden
   scores; an address without HTTPS; teams without a password or a base; bases without a neighbour to conquer; nodes which
-  nobody can reach; repeated names; nodes closer than 10 m to each other; similar colors. It never blocks anything.
+  nobody can reach; repeated names; nodes closer than 10 m to each other; nodes outside the play area; similar colors. It never blocks anything.
 - **Čas hry:** the start and the duration.
 - **Nová hra a archiv:** export of the log; **archiving** the game under a name; **deleting** it without the archive; and the
   list of archived games. Both clear the log, messages and pauses. Teams, the map and the schedule stay.
@@ -306,8 +307,13 @@ Changing a password logs the whole team out.
 **Mapa:** adding, moving, renaming and deleting nodes. The position can be typed, chosen by tapping the map, or taken from
 the device. In the mode **Upravit hrany**, tapping two nodes adds or removes the edge between them.
 
-The map is **locked** while the game is running or paused, and while there is anything in the log. Nodes, edges and bases
-then cannot change, because the log would no longer fit them. Names, colors and passwords of teams can.
+**Herní oblast** next to it edits the play area, an optional polygon. Tapping the map adds a corner, tapping a corner
+removes it, corners can be dragged, and dragging the middle of a side makes a new one (`web/area.js`). It is saved in
+`game.json` as `play_area` and drawn under the edges on all maps. It only shows players where to stay; the application does
+not watch whether they do.
+
+The map is **locked** while the game is running or paused, and while there is anything in the log. Nodes, edges, bases
+and the play area then cannot change, because the log would no longer fit them. Names, colors and passwords of teams can.
 
 **Štítky:** a preview of the label of each node, with its name, the QR or Aztec code and the code for typing. Labels are drawn and
 printed by the browser, one or all at once, on S1 Bluetooth printers through Web Serial, which works in Chrome on a
@@ -362,6 +368,7 @@ backups and failures of the database.
 | `store.go` | database |
 | `web/common.js` | shared by all pages: requests, live updates, navigation, points, sieges |
 | `web/graph.js`, `web/chart.js` | the map; graphs in statistics |
+| `web/area.js` | editing of the play area |
 | `web/tilted.js` | reading of tilted Aztec codes, which the library for scanning cannot do |
 | `web/scans.js`, `web/messages.js` | queue of scans; messages and unread numbers |
 | `web/log.js` | log for the admin |
@@ -379,4 +386,4 @@ Everything is JSON. Errors have a message for the user: `{"error": "…"}`.
 | `POST /api/login` | password of a team |
 | `POST /api/scan`, `/api/scan/location`, `/api/scan/killer` | a scan, and what is added to it later |
 | `GET`, `POST /api/messages` | messages; `?team=ID` adds the room of the team |
-| `/api/admin/…` | `login`, `game`, `schedule`, `scores`, `pause`, `teams`, `nodes`, `edges`, `messages`, `log`, `log/ID/effect`, `archive` |
+| `/api/admin/…` | `login`, `game`, `schedule`, `scores`, `pause`, `teams`, `nodes`, `edges`, `area`, `messages`, `log`, `log/ID/effect`, `archive` |

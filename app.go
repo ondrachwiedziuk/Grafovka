@@ -462,9 +462,9 @@ func (a *App) mapLock(now time.Time) error {
 	return nil
 }
 
-// sameMap compares nodes with their edges, and bases of teams.
+// sameMap compares nodes with their edges, bases of teams, and the play area.
 func sameMap(a, b *Game) bool {
-	return reflect.DeepEqual(a.Nodes, b.Nodes) && maps.Equal(a.bases(), b.bases())
+	return reflect.DeepEqual(a.Nodes, b.Nodes) && maps.Equal(a.bases(), b.bases()) && slices.Equal(a.PlayArea, b.PlayArea)
 }
 
 // pause stops the game time, or lets it go on.
