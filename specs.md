@@ -63,7 +63,8 @@ A siege which is not finished when the game ends does not count.
 
 ### Revivals and kills
 
-A player who loses their band goes to their base and scans it. The application says that they are revived and asks
+Players fight with foam swords and have 3 lives; `rules.md` says what is a hit. The application does not count lives.
+A player who loses the last one goes to their base and scans it. The application says that they are revived and asks
 which team killed them. Revivals and kills are **only for statistics** and never affect points.
 
 ### Time

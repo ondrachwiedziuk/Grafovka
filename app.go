@@ -381,7 +381,7 @@ func (a *App) scan(ctx context.Context, in scanInput) (scanResult, error) {
 		if err := a.record(ctx, event); err != nil {
 			log.Printf("saving a revival: %v", err)
 		}
-		return a.answer(in, scanResult{"revived", "Jsi oživen! Uvaž si pásku a zpátky do hry.", node.ID}), nil
+		return a.answer(in, scanResult{"revived", "Jsi oživen! Máš zase všechny životy, zpátky do hry.", node.ID}), nil
 	} else if owner != 0 {
 		return none, userErrorf("%s je základna týmu %s, tu nelze obsadit.", node.Name, g.team(owner).Name)
 	}

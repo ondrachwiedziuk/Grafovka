@@ -2,19 +2,19 @@
 
 Hráči jsou rozděleni do 5 týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Hra trvá 60 minut, vítězí tým s nejvyšším počtem bodů na konci.
 
-Vybavení každého hráče se skládá z mobilního telefonu s webovou aplikací na adrese game.matfyzak.cz, a ruličky krepového papíru.
+Vybavení každého hráče se skládá z mobilního telefonu s webovou aplikací na adrese game.matfyzak.cz, pěnového meče a pásky z krepového papíru.
 
-Členové každého týmu začínají hru na svém stanovišti, kde si uvážou pásek barvy svého týmu. Začátek hry oznamuje aplikace v okně daného týmu.
+Členové každého týmu začínají hru na svém stanovišti, kde si uvážou pásku v barvě svého týmu kolem paže mezi ramenem a loktem. Páska jen ukazuje, ke kterému týmu hráč patří, a musí být po celou dobu hry vidět. V souboji se nestrhává. Když spadne, hráč o život nepřijde, ale co nejdřív si ji znovu uváže. Začátek hry oznamuje aplikace v okně daného týmu.
 
 ## Herní plocha a bezpečnost
 
 Hra probíhá v areálu Albeře. Pokud se ocitnete na silnici, jste mimo herní plán. Je zakázáno se pohybovat jinde než v herní ploše. Na herním plánu je spousta kořenů, větví a ostružiní, takže při hraní si dávejte pozor, ať se nezraníte. Dodržujte pravidlo NK.
 
-Na herní ploše se nachází stanoviště s QR kódy, jakožto i základny jednotlivých týmů, které jsou propojeny pomocí hran v aplikaci. Každý tým má svoji základnu. Základny cizích týmů nejde dobývat, slouží především k oživování členů daného týmu. Ostatní stanoviště však již dobývat lze. Stanoviště se skládá z nálepky, která obsahuje název stanoviště, QR kód a kód pro ruční zadávání. Tuto nálepku nijak nezakrývejte ani neodstraňujte. Název stanoviště zobrazíte v aplikaci kliknutím na příslušný bod na mapě a dost často slouží jako upřesnění polohy.
+Na herní ploše se nachází stanoviště s kódy, jakožto i základny jednotlivých týmů, které jsou propojeny pomocí hran v aplikaci. Každý tým má svoji základnu. Základny cizích týmů nejde dobývat, slouží především k oživování členů daného týmu. Ostatní stanoviště však již dobývat lze. Stanoviště se skládá z nálepky, která obsahuje název stanoviště, QR nebo Aztec kód a kód pro ruční zadávání. Tuto nálepku nijak nezakrývejte ani neodstraňujte. Název stanoviště zobrazíte v aplikaci kliknutím na příslušný bod na mapě a dost často slouží jako upřesnění polohy.
 
 ## Obsazování stanovišť
 
-Obsazování probíhá přes QR kód ve webové aplikaci. Hráč doběhne ke stanovišti a naskenuje jeho QR kód. Skenování lze provést 3 způsoby: naskenováním pomocí modulu ve webové aplikaci, naskenováním přes vlastní skenovací aplikaci, a ručním zadáním kódu. Tím začne obléhání stanoviště. Obléhat lze pouze stanoviště, které sousedí s územím spojeným se základnou daného týmu (tj. se souvislou komponentou navázanou na vlastní základnu). Během obléhání není potřeba, aby se hráč nacházel u QR kódu. Pokud ale tým během obléhání ztratí spojení stanoviště se svou základnou, obléhání se zruší.
+Obsazování probíhá přes kód ve webové aplikaci. Hráč doběhne ke stanovišti a naskenuje jeho kód. Skenování lze provést 3 způsoby: naskenováním pomocí modulu ve webové aplikaci, naskenováním přes vlastní skenovací aplikaci, a ručním zadáním kódu. Tím začne obléhání stanoviště. Obléhat lze pouze stanoviště, které sousedí s územím spojeným se základnou daného týmu (tj. se souvislou komponentou navázanou na vlastní základnu). Během obléhání není potřeba, aby se hráč nacházel u kódu. Pokud ale tým během obléhání ztratí spojení stanoviště se svou základnou, obléhání se zruší.
 
 Pokud během 1 minuty naskenuje stejné stanoviště jiný tým, obléhání se okamžitě přeruší a zahájí vlastní obléhání. Pokud daný tým území již vlastní, pouze se zruší obléhání. Jestliže tým obléhání udrží celou 1 minutu, stanoviště dobyje. Za dobytí získá tým 5 bodů.
 
@@ -24,15 +24,78 @@ Za každou další celou minutu držení stanoviště: +1 bod. Pokud tým stanov
 
 ## Souboje
 
-Každý hráč si uváže pásku z krepového papíru kolem své ruky mezi ramenem a loktem v barvě svého týmu. Pásky slouží k souboji.
+Bojuje se **pěnovými meči**. Každý hráč má jeden meč a **3 životy**. Kdo dostane platný zásah, ztratí jeden život. Kdo ztratí poslední, je mrtvý a musí se oživit na své základně.
 
-Cílem souboje je zajetí protihráče. Zajetím se rozumí pouze a jedině stržení pásky protihráče, a tedy veškeré akce v souboji by měly být vedené právě s tímto záměrem. Jsou zakázána jakákoliv fyzická napadání (chvaty, údery, kopy, podrážení atd.), jakož i jakákoliv omezení svobody pohybu (držení, úchopy, znehybnění, objímání, atd.). Jedinou povolenou výjimkou je držení za ruce, které však může útočník uplatnit jen s nejlepším vědomím, že nepoškodí oděv drženého hráče.
+Souboj stojí na poctivosti: **zásah vždy hlásí ten, kdo ho dostal**, a to i když si ho nikdo jiný nevšiml. Útočník se smí zeptat „Zásah?“, ale nerozhoduje o něm.
 
-Při soubojích je zvláště důležité dbát základního pravidla hry, tedy vést souboj čistě a čestně. Každý hráč je povinen oznámit, pokud si všimne, že mu během souboje spadla páska. Když během souboje dva či více hráčů naráz zjistí, že mají strženou pásku, avšak není zřejmé, kdo komu strhnul pásku dříve, považuje se tato situace za současné vzájemné zajetí. Pokud je hráči stržena páska již mrtvým hráčem, může si zavázat pásku znovu, avšak během této činnosti se neúčastní žádného souboje.
+### Co je zásah
 
-Za stržení pásky může být považováno i její samovolné spadnutí (či případné nechtěné stržení spoluhráčem), a to zejména v důsledku souboje. Pokud hráči samovolně spadne páska, aniž by se účastnil jakéhokoliv souboje, má protihráč právo stejně jako v souboji nahlásit její spadnutí a hráče zajmout, avšak smí tak učinit pouze v případě, když by mohl za jinak nezměněných podmínek pásky-prostého hráče reálně napadnout, a absence pásky by tak mu znemožňovala jeho potenciální zajetí. Pokud hráči samovolně spadne páska, aniž by se účastnil jakéhokoliv souboje a není nahlášen protihráčem, má tento hráč právo si pásku znovu nasadit. Bez pásky však nesmí vědomě podnikat žádné akce vedoucí k hernímu prospěchu.
+Zásah je úder, který splňuje **všechny** tyto podmínky:
 
-Mrtvý hráč se následně odebere k základně svého týmu, kde si naskenuje QR kód základny a obnoví si svůj pásek, címž se oživí a vrátí do hry. Aplikace se ho přitom zeptá, který tým ho zabil. Počty zabití a oživení jsou vidět ve statistikách, na body nemají vliv. Do té doby má zvednutou ruku na znamení toho, že je mrtvý. Mrtvý hráč nesmí zahajovat, rušit obléhání ani jinak zasahovat do průběhu hry.
+- Hráč ho vedl čepelí meče, který drží v ruce.
+- Čepel dopadla na **trup** (i záda), **paži** od ramene po zápěstí, nebo **nohu** od kyčle po kotník.
+- Dopadla tam přímo, tedy se předtím nedotkla soupeřova meče.
+- Úder byl zřetelný. Nemusí být silný, stačí, že ho zasažený jasně ucítil.
+
+Oblečení a batoh se počítají jako část těla, kterou zakrývají. Kdo si úder schválně kryje rukou nebo nohou, dostal zásah, i když čepel dopadla na dlaň nebo chodidlo.
+
+### Co není zásah
+
+- Úder do dlaně, prstů nebo chodidla, pokud se jimi hráč schválně nekryl.
+- Bodnutí. Je navíc zakázané.
+- Úder do meče, a to ani když z něj čepel sklouzne na tělo. Teprve další úder může být zásah.
+- Lehké škrtnutí, otření o oblečení nebo přiložení čepele k tělu bez úderu.
+- Úder jílcem, rukou nebo hozeným mečem. Takové údery jsou navíc zakázané.
+- Úder od spoluhráče.
+- Úder od hráče, který je mrtvý nebo se právě stahuje po zásahu.
+- Úder do hráče, který je mrtvý, stahuje se po zásahu, leží na zemi nebo stojí u základny.
+- Úder do **hlavy, krku nebo rozkroku**. Ten je zakázaný a o život při něm přijde útočník, i když to neudělal schválně. Dál se chová, jako by sám dostal zásah. Schválně nastavovat tato místa úderu je také zakázané.
+
+### Co dělat po zásahu
+
+1. Nahlas řekněte „Zásah“ a kolik životů vám zbývá, například „Zásah, zbývají dva“.
+2. Zvedněte meč nad hlavu a ustupte aspoň 5 kroků od všech soupeřů.
+3. Nahlas napočítejte do pěti. Pak skloňte meč a můžete znovu bojovat.
+
+Dokud máte meč nad hlavou, nikdo na vás nesmí útočit, bránit vám v ústupu ani jít za vámi. Vy zatím nesmíte útočit, krýt spoluhráče ani skenovat kódy.
+
+Po posledním životě řekněte „Mrtvý“ a jděte se oživit.
+
+### Souboj více hráčů
+
+- Bojovat může libovolný počet hráčů i týmů najednou a kdokoliv se smí kdykoliv přidat.
+- Na jednoho hráče smí najednou útočit **nejvýše dva** soupeři. Ostatní počkají nebo si najdou jiného soupeře.
+- Nikoho neobkličujte, vždy musí mít kudy ustoupit.
+- Zásah platí od kteréhokoliv soupeře, i zezadu nebo od někoho, koho si zasažený nevšiml.
+- Po zásahu se stahuje jen zasažený hráč, ostatní bojují dál.
+- Zasáhne-li hráče více soupeřů, než se stihne začít stahovat, ztratí jen **jeden** život.
+- Zasáhnou-li se dva hráči současně, nebo není jasné, kdo byl první, ztratí život **oba**.
+- Úder, který byl už na cestě, když byl jeho útočník zasažen, platí. Úder začatý až potom neplatí.
+
+### Bezpečnost v souboji
+
+- Údery brzděte. Cílem je se dotknout, ne způsobit bolest. Nesekejte plnou silou.
+- **Nebodejte.** Povolené jsou jen seky.
+- Je zakázáno do soupeře strkat, držet ho, kopat, podrážet nebo mu chytat meč.
+- Upadne-li někdo, nechte ho vstát. Dokud nestojí, neútočí ani on. Lehat si schválně, aby na vás nikdo nemohl, je zakázané.
+- Kdo upustí meč, může být dál zasažen. Smí si pro něj dojít, utéct, nebo se vzdát.
+- Kdo nechce bojovat, řekne „Vzdávám se“. Tím je mrtvý a nikdo na něj už neútočí.
+- Při zranění, rozbitých brýlích nebo jiném nebezpečí zavolejte **„STOP!“**. Všichni v okolí okamžitě přestanou bojovat a pokračují, až když je vše v pořádku.
+- Bojuje se jen meči od organizátorů nebo těmi, které organizátor před hrou schválil. S poškozeným mečem, zvlášť když je cítit nebo vidět tvrdé jádro, přestaňte bojovat a vyměňte ho u organizátora.
+
+### Smrt a oživení
+
+Mrtvý hráč zvedne prázdnou ruku, meč drží čepelí k zemi a nejkratší rozumnou cestou odejde k základně svého týmu. Nesmí bojovat, skenovat stanoviště ani jinak zasahovat do hry.
+
+Na základně naskenuje její kód. Tím se oživí a má zase **3 životy**. Aplikace se ho zeptá, který tým ho zabil: je to ten, který mu vzal poslední život nebo kterému se vzdal. Kdo o něj přišel vlastní chybou, zvolí „Nevím“. Počty zabití a oživení jsou vidět ve statistikách, na body nemají vliv.
+
+Životy se jinak nedoplňují. Kdo ještě nějaký má, kód své základny neskenuje.
+
+Do 5 metrů od kterékoliv základny se nebojuje. Nesmíte se tam ale schovávat před soubojem ani tam čekat na soupeře.
+
+### Když se neshodnete
+
+Platí slovo toho, kdo měl být zasažen. Pokud ani on neví, zásah neplatí, oba ustoupí o 5 kroků a začnou znovu. Opakované spory hlaste organizátorovi. Ten může hráče, který zásahy nepřiznává nebo bojuje nebezpečně, ze soubojů nebo z celé hry vyloučit.
 
 ## Aplikace
 
