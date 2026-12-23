@@ -35,7 +35,7 @@ Zásah je úder, který splňuje **všechny** tyto podmínky:
 - Hráč ho vedl čepelí meče, který drží v ruce.
 - Čepel dopadla na **trup** (i záda), **paži** od ramene po zápěstí, nebo **nohu** od kyčle po kotník.
 - Dopadla tam přímo, tedy se předtím nedotkla soupeřova meče.
-- Úder byl zřetelný. Nemusí být silný, stačí, že ho zasažený jasně ucítil.
+- Úder byl zřetelný. Nemusí být silný, stačí, že ho zasažený jasně ucítil. Na hráče s telefonem v ruce stačí lehký dotek, viz níže.
 
 Oblečení a batoh se počítají jako část těla, kterou zakrývají. Kdo si úder schválně kryje rukou nebo nohou, dostal zásah, i když čepel dopadla na dlaň nebo chodidlo.
 
@@ -44,11 +44,11 @@ Oblečení a batoh se počítají jako část těla, kterou zakrývají. Kdo si 
 - Úder do dlaně, prstů nebo chodidla, pokud se jimi hráč schválně nekryl.
 - Bodnutí. Je navíc zakázané.
 - Úder do meče, a to ani když z něj čepel sklouzne na tělo. Teprve další úder může být zásah.
-- Lehké škrtnutí, otření o oblečení nebo přiložení čepele k tělu bez úderu.
+- Lehké škrtnutí, otření o oblečení nebo přiložení čepele k tělu bez úderu. Výjimkou je hráč s telefonem v ruce.
 - Úder jílcem, rukou nebo hozeným mečem. Takové údery jsou navíc zakázané.
 - Úder od spoluhráče.
 - Úder od hráče, který je mrtvý nebo se právě stahuje po zásahu.
-- Úder do hráče, který je mrtvý, stahuje se po zásahu, leží na zemi nebo drží v ruce telefon.
+- Úder do hráče, který je mrtvý, stahuje se po zásahu nebo leží na zemi.
 - Úder do **hlavy, krku nebo rozkroku**. Takový úder je zakázaný, ale nikdo při něm o život nepřijde. Schválně nastavovat tato místa úderu je také zakázané.
 
 ### Co dělat po zásahu
@@ -73,10 +73,12 @@ Po posledním životě řekněte „Mrtvý“ a jděte se oživit.
 
 ### Souboje u stanovišť a telefon v ruce
 
-Bojovat se smí i přímo u stanovišť a základen. Kdo ale **drží v ruce telefon**, třeba protože skenuje kód, na toho nikdo nesmí útočit, strkat do něj ani mu jinak bránit ve skenování. Můžete počkat opodál, až telefon schová.
+Bojovat se smí i přímo u stanovišť a základen. Na toho, kdo **drží v ruce telefon**, třeba protože skenuje kód, se ale smí útočit **jen lehkým dotekem meče**:
 
-- Kdo drží telefon, sám také nesmí útočit ani krýt spoluhráče.
-- Telefon se nesmí používat jako ochrana. Během souboje ho nevytahujte, a když doskenujete, hned ho schovejte.
+- Čepel mu jen zlehka přiložte na trup, paži nebo nohu. Takový dotek je platný zásah a hráč přijde o život jako při každém jiném.
+- Sekat do něj je zakázané a takový úder zásah není. Do ruky s telefonem ani do telefonu nemiřte vůbec.
+- Kdo drží telefon, smí se krýt mečem nebo utéct, ale nesmí útočit. Nejdřív musí telefon schovat.
+- Po zásahu platí totéž co jindy: ustoupit, napočítat do pěti a teprve pak znovu skenovat.
 
 ### Bezpečnost v souboji
 
