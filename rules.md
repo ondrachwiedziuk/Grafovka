@@ -1,14 +1,20 @@
 # Pravidla
 
-Hráči jsou rozděleni do několika týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Hra trvá 90 minut, vítězí tým s nejvyšším počtem bodů na konci.
+Hráči jsou rozděleni do několika týmů. Cílem je obsazovat a držet stanoviště, získávat body a mít na konci hry nejvyšší skóre. Zbývající čas ukazuje aplikace a vítězí tým s nejvyšším počtem bodů na konci.
 
-Vybavení každého hráče se skládá z mobilního telefonu s webovou aplikací na adrese TODO, pěnového meče a pásky z krepového papíru.
+Každý hráč potřebuje mobilní telefon s touto webovou aplikací a pásku z krepového papíru v barvě svého týmu. Pokud je potřeba ještě něco, je to v části Souboje.
 
-Členové každého týmu začínají hru na svém stanovišti, kde si uvážou pásku v barvě svého týmu kolem paže mezi ramenem a loktem. Páska jen ukazuje, ke kterému týmu hráč patří, a musí být po celou dobu hry vidět. V souboji se nestrhává. Když spadne, hráč o život nepřijde, ale co nejdřív si ji znovu uváže. Začátek hry oznamuje aplikace v okně daného týmu.
+Členové každého týmu začínají hru na své základně, kde si uvážou pásku kolem paže mezi ramenem a loktem. Začátek hry oznamuje aplikace.
+
+## Tato hra
+
+- Hra trvá **90 minut**.
+- Adresa aplikace: TODO
+- Organizátor se nachází v jídelně.
 
 ## Herní plocha a bezpečnost
 
-Herní plán je definován červeným polygonem na mapě. Je zakázáno se pohybovat jinde než v herní ploše. Dodržujte pravidlo NK.
+Hraje se jen na herní ploše, jinde je zakázáno se pohybovat. Pokud ji organizátoři vyznačili, je na mapě v aplikaci jako červená oblast. Jinak ji vymezí před začátkem hry. Dávejte pozor na terén, ať se nezraníte. Dodržujte pravidlo NK.
 
 Na herní ploše se nachází stanoviště s kódy, jakožto i základny jednotlivých týmů, které jsou propojeny pomocí hran v aplikaci. Každý tým má svoji základnu. Základny cizích týmů nejde dobývat, slouží především k oživování členů daného týmu. Ostatní stanoviště však již dobývat lze. Stanoviště se skládá z nálepky, která obsahuje název stanoviště, QR nebo Aztec kód a kód pro ruční zadávání. Tuto nálepku nijak nezakrývejte ani neodstraňujte. Název stanoviště zobrazíte v aplikaci kliknutím na příslušný bod na mapě a dost často slouží jako upřesnění polohy.
 
@@ -25,6 +31,8 @@ Za každou další celou minutu držení stanoviště: +1 bod. Pokud tým stanov
 ## Souboje
 
 Bojuje se **pěnovými meči**. Každý hráč má jeden meč a **3 životy**. Kdo dostane platný zásah, ztratí jeden život. Kdo ztratí poslední, je mrtvý a musí se oživit na své základně.
+
+Páska jen ukazuje, ke kterému týmu hráč patří, a musí být po celou dobu hry vidět. V souboji se nestrhává. Když spadne, hráč o život nepřijde, ale co nejdřív si ji znovu uváže.
 
 Souboj stojí na poctivosti: **zásah vždy hlásí ten, kdo ho dostal**, a to i když si ho nikdo jiný nevšiml. Útočník se smí zeptat „Zásah?“, ale nerozhoduje o něm.
 
@@ -115,4 +123,4 @@ Je zakázáno používat v průběhu hry jakýchkoliv vozidel, létajících str
 
 Ačkoliv kooperaci mezi teamy pravidla explicitně nezakazují, je vhodné se jí v zájmu dodržení ducha pravidel vyhnout.
 
-Veškeré spory, stížnosti hráčů a nejasnosti v pravidlech řeší organizátor hry. Stejně tak může upřesnit výklad pravidel, pokud hráčům není zřejmý. Organizátor se nachází v jídelně. V případě, že dojde krepový papír na základně, organizátor na vyžádání dodá další. Stejně tak ho kontaktujte, pokud dojde k poškození stanoviště.
+Veškeré spory, stížnosti hráčů a nejasnosti v pravidlech řeší organizátor hry. Stejně tak může upřesnit výklad pravidel, pokud hráčům není zřejmý. Kde ho během hry najdete, oznámí před začátkem, a vždy mu můžete napsat v aplikaci. V případě, že dojde krepový papír na základně, organizátor na vyžádání dodá další. Stejně tak ho kontaktujte, pokud dojde k poškození stanoviště.

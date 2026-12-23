@@ -1,7 +1,8 @@
 # Grafovka: specification
 
 This describes what Grafovka does, how the code does it, and what users see. How to install, configure and run it is in
-`README.md`. The rules for players are in `rules.md`.
+`README.md`. The rules for players are in `rules.md`: general ones in the branch `main`, and those of local variants in
+their branches.
 
 1. [Overview](#1-overview)
 2. [Rules of the game](#2-rules-of-the-game)

@@ -11,7 +11,8 @@ HTML and JavaScript without a build step. Everything is in one binary.
 1. `cp config.example.json config.json` and fill it in, see below.
 2. Optionally `cp game.example.json game.json` to try it with a small map. Without it the game is empty, and
    everything can be set up on the admin page.
-3. Edit `rules.md`, which has the rules and the place of our game.
+3. Check `rules.md`. The rules there are general; a game with its own rules can have its own branch, see
+   [Variants](#variants).
 4. Start it with Docker Compose, which also starts the database:
 
    ```bash
@@ -166,6 +167,26 @@ printer in the system first. In other browsers download the label as PNG and pri
 ```bash
 go test -race ./...
 ```
+
+## Variants
+
+The branch `main` has the application and general rules in `rules.md`, which do not depend on the place, the address or the
+length of the game. Fights there are about tearing bands off. Each local variant is a branch which changes only what is
+different:
+
+- the section **Souboje**, if it has another combat system,
+- a section **Tato hra** after the introduction, with the length, the address, where the organizers are, and so on,
+- texts about revivals in `app.go` and `web/map.html`, if they do not fit.
+
+`SKS` is such a variant, with foam swords and lives. To make another one and to bring news from `main` to it later:
+
+```bash
+git switch -c NAME main
+git switch NAME && git merge main
+```
+
+Changes for all variants belong to `main`. What is not in git (`config.json`, `game.json`) is not changed by switching
+branches, so different games need different directories or backups.
 
 ## License
 
