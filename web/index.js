@@ -47,7 +47,7 @@ try {
           myTeam.set(t.id);
         }
       },
-    }, t.locked ? `🔒 ${t.name}` : t.name)));
+    }, t.name)));
   if (!game.teams.length) $("#intro").textContent = "Zatím tu nejsou žádné týmy.";
   if (game.feedback_url) {
     $("#feedback").href = game.feedback_url;
