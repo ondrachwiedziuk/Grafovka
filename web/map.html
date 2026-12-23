@@ -29,14 +29,15 @@
   <section id="sieges" class="sieges" aria-label="Probíhající obléhání"></section>
   <div id="waiting" class="offline" role="status" hidden>Není signál. Sken čeká na odeslání, nech stránku otevřenou.</div>
   <div class="actions">
-    <button id="scan" class="button primary" type="button">Skenovat QR</button>
+    <button id="scan" class="button primary" type="button">Skenovat kód</button>
     <button id="manual" class="button" type="button">Zadat kód</button>
   </div>
   <nav id="nav"></nav>
 
   <dialog id="scanner">
     <div id="reader"></div>
-    <p id="scanner-status" class="center">Namiř kameru na QR kód stanoviště.</p>
+    <div id="reader-tilted" hidden></div>
+    <p id="scanner-status" class="center">Namiř kameru na kód stanoviště.</p>
     <div class="row">
       <button id="scanner-manual" class="button" type="button">Zadat ručně</button>
       <button id="scanner-close" class="button" type="button">Zavřít</button>

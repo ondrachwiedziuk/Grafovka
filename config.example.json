@@ -4,5 +4,6 @@
   "database_url": "postgres://grafovka@db:5432/grafovka",
   "admin_password": "CHANGE ME",
   "secret": "CHANGE ME to a long random text, e.g. from: openssl rand -hex 32",
-  "feedback_url": ""
+  "feedback_url": "",
+  "code_type": "qr"
 }

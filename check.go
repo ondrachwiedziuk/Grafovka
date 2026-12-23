@@ -34,7 +34,7 @@ func problems(g *Game, events int, now time.Time, baseURL string) []string {
 		add("Skóre je před hráči skryté.")
 	}
 	if !strings.HasPrefix(baseURL, "https://") {
-		add("Adresa v QR kódech (%s) nezačíná https://, telefony na ní nepovolí kameru ani polohu.", baseURL)
+		add("Adresa v kódech na štítcích (%s) nezačíná https://, telefony na ní nepovolí kameru ani polohu.", baseURL)
 	}
 
 	var open []string

@@ -262,7 +262,7 @@ func (a *App) codeURL(code string) string { return a.cfg.BaseURL + "/c/" + code 
 
 var codePattern = regexp.MustCompile(`^(?:https?://[^/\s]+/c/)?([0-9]{3})[ -]?([0-9A-Fa-f]{3})/?$`)
 
-// findNode accepts a code written by hand, or the whole address from a QR code.
+// findNode accepts a code written by hand, or the whole address from the code on a label.
 func (a *App) findNode(text string) *Node {
 	m := codePattern.FindStringSubmatch(strings.TrimSpace(text))
 	if m == nil {

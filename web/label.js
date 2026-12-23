@@ -1,11 +1,13 @@
-// Labels with QR codes for the S1 Bluetooth label printers: 384 dots (48 mm) wide, black and
+// Labels with QR or Aztec codes for the S1 Bluetooth label printers: 384 dots (48 mm) wide, black and
 // white, on continuous paper. The look and the commands are the same as in
 // generate_QR.py and print_label.py, which were used with swordmap.
+
+import { aztec } from "./aztec.js";
 
 const WIDTH = 384;
 const MARGIN = 8;
 const PADDING = 16; // above and below
-const GAP = 14; // between the name, the QR code and the code
+const GAP = 14; // between the name, the picture of the code and the code
 const LINE_GAP = 4;
 const FONT_SIZE = 60;
 // Metrics of DejaVu Sans, relative to the font size.
@@ -38,8 +40,17 @@ function wrap(context, text, width) {
   return lines;
 }
 
-// drawLabel paints the label to the canvas: the name, a QR code with the address, and the code.
-export async function drawLabel(canvas, name, code, url) {
+function qr(text) {
+  const code = qrcode(0, "H");
+  code.addData(text);
+  code.make();
+  const count = code.getModuleCount();
+  return Array.from({ length: count }, (_, row) => Array.from({ length: count }, (_, column) => code.isDark(row, column)));
+}
+
+// drawLabel paints the label to the canvas: the name, the address as a QR or Aztec code, and
+// the code to type.
+export async function drawLabel(canvas, name, code, url, type = "qr") {
   await loadFonts();
   const inner = WIDTH - 2 * MARGIN;
   let context = canvas.getContext("2d", { willReadFrequently: true });
@@ -73,16 +84,14 @@ export async function drawLabel(canvas, name, code, url) {
   }
   y += GAP - LINE_GAP;
 
-  const qr = qrcode(0, "H");
-  qr.addData(url);
-  qr.make();
-  const border = 1;
-  const modules = qr.getModuleCount() + 2 * border;
+  const squares = type === "aztec" ? aztec(url) : qr(url);
+  const border = type === "aztec" ? 0 : 1; // Aztec does not need any
+  const modules = squares.length + 2 * border;
   const module = (dot) => Math.floor(((dot + 0.5) * modules) / inner) - border;
   for (let row = 0; row < inner; row++) {
     for (let column = 0; column < inner; column++) {
       const [r, c] = [module(row), module(column)];
-      if (r >= 0 && c >= 0 && r < modules - 2 * border && c < modules - 2 * border && qr.isDark(r, c)) {
+      if (squares[r]?.[c]) {
         context.fillRect(MARGIN + column, y + row, 1, 1);
       }
     }

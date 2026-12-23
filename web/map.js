@@ -2,6 +2,7 @@ import { $, api, el, inkOn, listen, myTeam, needsHttps, showNav, showScores, sho
 import { GraphMap } from "./graph.js";
 import { navInbox } from "./messages.js";
 import { ScanQueue } from "./scans.js";
+import { needsTurning, tiltedReader } from "./tilted.js";
 
 const team = myTeam.get();
 let game;
@@ -121,16 +122,24 @@ async function startScanner() {
     $("#scanner").showModal();
     return;
   }
-  status.textContent = "Namiř kameru na QR kód stanoviště.";
+  status.textContent = "Namiř kameru na kód stanoviště.";
   $("#scanner").showModal();
-  const r = new Html5Qrcode("reader", { formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false });
+  // Both types are always read, whichever is printed now, as there can be older labels.
+  const { QR_CODE, AZTEC } = Html5QrcodeSupportedFormats;
+  const r = new Html5Qrcode("reader", { formatsToSupport: [QR_CODE, AZTEC], verbose: false });
   reader = r;
   try {
-    await r.start({ facingMode: "environment" }, { fps: 10 }, (text) => {
+    const read = (text) => {
       if (reader !== r) return; // already read
       stopScanner();
       submit(text);
-    }, () => {});
+    };
+    const readTilted = (await needsTurning()) ? tiltedReader("reader-tilted") : null;
+    await r.start({ facingMode: "environment" }, { fps: 10 }, read, async () => {
+      const video = readTilted && $("#reader video");
+      const text = video && await readTilted(video);
+      if (text) read(text);
+    });
     if (reader !== r) r.stop().catch(() => {}); // closed while the camera was starting
   } catch {
     status.textContent = "Kameru se nepodařilo spustit. Povol k ní přístup, nebo zadej kód ručně.";

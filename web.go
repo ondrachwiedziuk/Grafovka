@@ -480,13 +480,14 @@ type adminMessage struct {
 	gameMessage
 	Teams    []Team              `json:"teams"` // with passwords
 	Codes    map[int]codeMessage `json:"codes"`
-	Events   int                 `json:"events"`   // size of the log
-	Problems []string            `json:"problems"` // the check before the game
+	CodeType string              `json:"code_type"` // on labels, see Config
+	Events   int                 `json:"events"`    // size of the log
+	Problems []string            `json:"problems"`  // the check before the game
 }
 
 func (a *App) adminGame() adminMessage {
 	snap, version := a.snapshot()
-	m := adminMessage{newGameMessage(snap.Game, version), snap.Game.Teams, map[int]codeMessage{}, len(snap.Events),
+	m := adminMessage{newGameMessage(snap.Game, version), snap.Game.Teams, map[int]codeMessage{}, a.cfg.CodeType, len(snap.Events),
 		problems(snap.Game, len(snap.Events), snap.Saved, a.cfg.BaseURL)}
 	for _, n := range snap.Game.Nodes {
 		code := a.nodeCode(n)

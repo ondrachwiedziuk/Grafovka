@@ -430,11 +430,14 @@ function showPrinter() {
 }
 
 function showLabels() {
+  $("#code-type").textContent = game.code_type === "aztec"
+    ? "Štítky mají Aztec kódy. Aplikace je přečte, ale některé fotoaplikace v telefonech ne."
+    : "Štítky mají QR kódy.";
   $("#label-list").replaceChildren(...game.nodes.map((n) => el("button", { type: "button", className: "item", onclick: () => openLabel(n) },
     el("code", {}, game.codes[n.id].code), el("b", {}, n.name))));
 }
 
-const draw = (canvas, node) => drawLabel(canvas, node.name, game.codes[node.id].code, game.codes[node.id].url);
+const draw = (canvas, node) => drawLabel(canvas, node.name, game.codes[node.id].code, game.codes[node.id].url, game.code_type);
 
 async function openLabel(node) {
   const canvas = $("#label-canvas");

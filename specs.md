@@ -17,7 +17,7 @@ This describes what Grafovka does, how the code does it, and what users see. How
 ## 1. Overview
 
 Grafovka is a web interface for an outdoor game of several teams. Nodes on a real map are connected by edges. Each node
-has a label with a QR code, and players conquer a node by scanning its label. Teams collect points for conquering and
+has a label with a QR or Aztec code, and players conquer a node by scanning its label. Teams collect points for conquering and
 holding nodes.
 
 | Who | Uses | Access |
@@ -91,8 +91,8 @@ The game has a start and a duration. All rules use the **game time**, which does
 
 - **Backend:** Go with one library outside of the standard one, the PostgreSQL driver `pgx`.
 - **Frontend:** HTML, CSS and JavaScript modules, without a framework or a build step. The files are inside of the
-  binary. Third-party libraries are stored in `web/vendor`: Leaflet (map), html5-qrcode (reading of QR codes) and
-  qrcode-generator (making them).
+  binary. Third-party libraries are stored in `web/vendor`: Leaflet (map), html5-qrcode (reading of codes) and
+  qrcode-generator (making QR codes). Aztec codes are made by `web/aztec.js`.
 - **Map tiles** come from OpenStreetMap directly to the browser.
 
 ### Computing the state
@@ -140,7 +140,7 @@ scans, but not the live updates.
 
 | Place | Content | Written |
 |---|---|---|
-| `config.json` | listening address, public address, database, admin password, secret, link for feedback | by hand |
+| `config.json` | listening address, public address, database, admin password, secret, link for feedback, type of codes on labels | by hand |
 | `game.json` | start, duration, pauses, hidden scores, teams with passwords, nodes with edges | by the admin page |
 | `rules.md` | text of the rules page | by hand |
 | PostgreSQL | log, messages, archive, and a copy of teams and nodes | by the server |
@@ -173,7 +173,8 @@ Tables are created and extended automatically at the start.
 
 A code has 6 characters: three digits of the id and three hexadecimal digits of a hash of the name, for example
 `016279`. The hash is an HMAC with the secret from `config.json`, so codes cannot be computed from the names on the map.
-The QR code contains the address `<public address>/c/<code>`. Renaming a node or changing the secret changes the code.
+The label has a QR or an Aztec code, by `code_type` in `config.json`; scanning in the page always reads both. It contains
+the address `<public address>/c/<code>`. Renaming a node or changing the secret changes the code.
 
 ## 5. Player interface
 
@@ -190,7 +191,7 @@ Domů**. A red number at Zprávy shows unread messages.
 ### Mapa (`/map`)
 
 From the top: a bar in the color of the team with its name and the remaining time, points of all teams, the map, running
-sieges, and the buttons **Skenovat QR** and **Zadat kód**.
+sieges, and the buttons **Skenovat kód** and **Zadat kód**.
 
 | On the map | Meaning |
 |---|---|
@@ -206,7 +207,7 @@ sieges, and the buttons **Skenovat QR** and **Zadat kód**.
 - The time turns red in the last minute. During a pause, the map says `Hra je pozastavená`.
 - Messages from organizers for everybody pop up over the map, and the phone vibrates.
 
-**Scanning** works in three ways with the same result: in the page, with the camera application of the phone (the QR code
+**Scanning** works in three ways with the same result: in the page, with the camera application of the phone (the code
 opens the page, which sends the scan), or by typing the code. The answer appears over the map: blue for a new siege, green
 for a defended node or a revival, grey for information, red for a refusal. If the player has no team yet, they choose one
 first and the scan is sent afterwards.
@@ -308,7 +309,7 @@ the device. In the mode **Upravit hrany**, tapping two nodes adds or removes the
 The map is **locked** while the game is running or paused, and while there is anything in the log. Nodes, edges and bases
 then cannot change, because the log would no longer fit them. Names, colors and passwords of teams can.
 
-**Štítky:** a preview of the label of each node, with its name, the QR code and the code for typing. Labels are drawn and
+**Štítky:** a preview of the label of each node, with its name, the QR or Aztec code and the code for typing. Labels are drawn and
 printed by the browser, one or all at once, on S1 Bluetooth printers through Web Serial, which works in Chrome on a
 computer. Elsewhere the label can be downloaded as a PNG. They look the same as those of swordmap, which Grafovka replaces.
 
@@ -344,6 +345,7 @@ backups and failures of the database.
 - The map needs the internet for its background; nodes and edges are drawn without it.
 - In a browser which is logged in as the admin, the pages for players show hidden scores. The big screen does not.
 - Printing on a real printer and `docker-compose.yml` have not been tested yet.
+- The camera application of some phones may not read Aztec codes. Scanning in the page does.
 
 ## 10. Source files
 
@@ -360,8 +362,10 @@ backups and failures of the database.
 | `store.go` | database |
 | `web/common.js` | shared by all pages: requests, live updates, navigation, points, sieges |
 | `web/graph.js`, `web/chart.js` | the map; graphs in statistics |
+| `web/tilted.js` | reading of tilted Aztec codes, which the library for scanning cannot do |
 | `web/scans.js`, `web/messages.js` | queue of scans; messages and unread numbers |
-| `web/log.js`, `web/label.js` | log for the admin; drawing and printing of labels |
+| `web/log.js` | log for the admin |
+| `web/label.js`, `web/aztec.js` | drawing and printing of labels; making of Aztec codes |
 | `web/index`, `map`, `chat`, `stats`, `rules`, `screen`, `admin` | one `.html` and one `.js` for each page |
 
 ### API

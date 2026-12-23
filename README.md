@@ -1,6 +1,6 @@
 # Grafovka
 
-A web interface for an outdoor game: teams conquer nodes of a graph on a real map by scanning QR codes.
+A web interface for an outdoor game: teams conquer nodes of a graph on a real map by scanning QR or Aztec codes.
 It replaces swordmap. The backend is in Go, the data are in PostgreSQL, and the pages (in Czech) are plain
 HTML and JavaScript without a build step. Everything is in one binary.
 
@@ -52,11 +52,12 @@ game.example.com {
 | Key | Meaning |
 |---|---|
 | `listen` | address of the server, like `:8000` |
-| `base_url` | public address, which is printed in the QR codes |
+| `base_url` | public address, which is printed in the codes on labels |
 | `database_url` | host is `db` in Docker Compose, `localhost` otherwise |
 | `admin_password` | for `/admin`, at least 8 characters |
 | `secret` | signs node codes and logins; **changing it invalidates printed labels** |
 | `feedback_url` | optional link on the front page |
+| `code_type` | codes printed on labels: `qr` (default) or `aztec`, see [Labels](#labels) |
 
 Restart the application after changing any of `config.json` and `game.json` by hand. `game.json` may also have
 `"play_area": [[lat, lon], ...]`, a polygon drawn under the graph.
@@ -151,6 +152,11 @@ edges and bases of teams cannot be changed. Names and colors of teams, the sched
 A code has three digits of the node id and three hexadecimal digits of a hash of the name, e.g. `016279`.
 **Renaming a node changes its code**, so it needs a new label.
 
+With `"code_type": "aztec"` the labels have Aztec codes instead of QR codes. Their squares are larger and they need no
+white border, so they are easier to read from a distance. On the other hand, the camera application of a phone may not
+know them, and then players have to scan in the application, which needs HTTPS. Try it with a few phones first. The
+application always reads both types, so labels printed before the change still work.
+
 The admin page draws the labels in the browser and prints them on S1 Bluetooth printers (48 mm continuous paper).
 It uses Web Serial, which can open paired classic Bluetooth printers in
 [Chrome on a computer since version 117](https://developer.chrome.com/blog/serial-over-bluetooth). Pair the
@@ -168,6 +174,8 @@ Copyright (C) 2026 the authors of Grafovka. It is free software under the
 [GNU General Public License, version 3](LICENSE), and comes without any warranty.
 
 It is based on the game and the rules of swordmap, which has the same license.
+
+`web/aztec.js` follows the Aztec encoder of [ZXing](https://github.com/zxing/zxing) (Apache-2.0).
 
 The libraries and fonts in `web/vendor` have their own licenses: Leaflet (BSD-2-Clause), html5-qrcode (Apache-2.0),
 qrcode-generator (MIT) and DejaVu fonts (Bitstream Vera). Their texts are in `web/vendor/licenses` or in the files

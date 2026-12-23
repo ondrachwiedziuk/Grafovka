@@ -1058,3 +1058,21 @@ func TestKiller(t *testing.T) {
 	e.now = at(601)
 	send(400, "revival", 3) // too late
 }
+
+func TestConfig(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "config.json")
+	load := func(more string) (Config, error) {
+		os.WriteFile(path, []byte(`{"listen":":1","base_url":"https://x/","database_url":"x","admin_password":"long enough","secret":"0123456789abcdef"`+more+`}`), 0o600)
+		return loadConfig(path)
+	}
+	for more, want := range map[string]string{"": "qr", `,"code_type":"qr"`: "qr", `,"code_type":"aztec"`: "aztec"} {
+		if c, err := load(more); err != nil || c.CodeType != want || c.BaseURL != "https://x" {
+			t.Errorf("%s: %+v %v", more, c, err)
+		}
+	}
+	for _, more := range []string{`,"code_type":"Aztec"`, `,"codetype":"qr"`} {
+		if _, err := load(more); err == nil {
+			t.Error("accepted:", more)
+		}
+	}
+}
