@@ -40,7 +40,7 @@ export class Inbox {
   }
 
   mine(m) {
-    return this.admin ? m.team_id === 0 : m.team_id === myTeam.get() && m.author === myName.get();
+    return this.admin ? m.team_id === 0 : m.team_id !== 0 && m.team_id === myTeam.get() && m.author === myName.get();
   }
 
   room(id) {

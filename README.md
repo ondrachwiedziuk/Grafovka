@@ -73,6 +73,7 @@ Restart the application after changing any of `config.json` and `game.json` by h
 - **Passwords of teams** are set by the admin in the form of a team. A phone needs it once, then a cookie remembers it.
   Scanning for a team and its room of messages need it. Changing the password logs the whole team out. Anyone can
   join a team without a password. The points and the map are public in any case.
+- **Observers** do not choose a team. They see the map, points and messages for everybody, but cannot scan or write.
 - **Big screen** for a projector is at `/screen`. It shows only what players can see.
 - **Log**: the admin sees every scan with the nickname and the distance of the phone from the node, and those over
   10 m are marked. It is a hint, not a proof: GPS in a phone is often off by more than that, which is why its

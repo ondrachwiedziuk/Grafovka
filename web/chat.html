@@ -15,14 +15,15 @@
     <span id="timer" class="timer" role="timer">–:––</span>
   </header>
   <div id="offline" class="offline" hidden>Není spojení se serverem, zkouším to znovu…</div>
-  <div class="rooms" id="rooms"></div>
+  <div class="rooms" id="rooms" hidden></div>
   <p id="room-note" class="room-note muted"></p>
   <ol id="messages" class="messages" aria-live="polite"></ol>
-  <form id="message-form" class="compose">
+  <p id="observer" class="room-note muted" hidden>Jen sleduješ hru. Zapojit se můžeš po <a href="/">výběru týmu</a>.</p>
+  <form id="message-form" class="compose" hidden>
     <input id="text" maxlength="500" autocomplete="off" placeholder="Zpráva" aria-label="Zpráva" required>
     <button class="button primary">Odeslat</button>
   </form>
-  <p class="room-note"><span id="name-label" class="muted"></span> <button id="rename" type="button" class="small">Změnit</button></p>
+  <p id="name-note" class="room-note" hidden><span id="name-label" class="muted"></span> <button id="rename" type="button" class="small">Změnit</button></p>
   <nav id="nav"></nav>
 
   <dialog id="name-dialog">

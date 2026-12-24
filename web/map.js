@@ -1,4 +1,4 @@
-import { $, api, el, inkOn, listen, myTeam, needsHttps, showNav, showScores, showSieges, showTimer } from "./common.js";
+import { $, api, el, inkOn, listen, myTeam, needsHttps, showNav, showScores, showSieges, showTeam, showTimer } from "./common.js";
 import { GraphMap } from "./graph.js";
 import { navInbox } from "./messages.js";
 import { ScanQueue } from "./scans.js";
@@ -37,12 +37,10 @@ $("#announcement").onclick = () => { $("#announcement").hidden = true; };
 async function loadGame() {
   game = await api("GET", "/api/game");
   const mine = game.teams.find((t) => t.id === team);
-  if (!mine) return chooseTeam();
-  $("#team-name").textContent = mine.name;
-  $("#header").style.background = mine.color;
-  $("#header").style.color = inkOn(mine.color);
+  if (team && !mine) return chooseTeam();
+  showTeam(mine);
   graph.setGame(game);
-  askKiller();
+  if (team) askKiller();
 }
 
 // After a revival the player is asked who killed them. The question waits for the answer even if
@@ -163,11 +161,9 @@ $("#manual-form").onsubmit = (event) => {
   submit($("#code").value);
 };
 
-if (!team) {
-  chooseTeam();
-} else {
-  showNav();
-  graph = new GraphMap($("#map"), { myTeam: team });
+// play is what observers do not have: scanning and the location.
+function play() {
+  $("#actions").hidden = $("#locate").hidden = false;
   let locationError = "";
   scans = new ScanQueue({
     onResult: (kind, message, scan) => {
@@ -189,7 +185,6 @@ if (!team) {
     if (graph.me) graph.map.setView(graph.me.getLatLng(), Math.max(graph.map.getZoom(), 17));
     else showResult("error", locationError || "Poloha se ještě zjišťuje.");
   };
-  listen(onState, (online) => { $("#offline").hidden = online; });
 
   // The code was scanned by the camera application, which opened this page.
   const code = location.pathname.match(/^\/c\/(.+)$/);
@@ -197,4 +192,13 @@ if (!team) {
     history.replaceState(null, "", "/map"); // so that reloading does not send it again
     submit(decodeURIComponent(code[1]));
   }
+}
+
+if (!team && location.pathname.startsWith("/c/")) {
+  chooseTeam(); // the scan needs a team
+} else {
+  showNav();
+  graph = new GraphMap($("#map"), { myTeam: team });
+  if (team) play();
+  listen(onState, (online) => { $("#offline").hidden = online; });
 }
