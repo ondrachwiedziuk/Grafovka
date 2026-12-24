@@ -88,7 +88,6 @@ export function showTeam(team) {
   $("#team-name").textContent = team ? team.name : "Pozorovatel";
   $("#header").style.background = team ? team.color : "";
   $("#header").style.color = team ? inkOn(team.color) : "";
-  $("#observer").hidden = !!team;
 }
 
 // showTimer writes the time of the game to the header.
