@@ -190,7 +190,7 @@ Domů**. A red number at Zprávy shows unread messages.
 - A field for the nickname, and a large button in the color of each team. A team with a password asks for it after the tap.
 - The password is asked once. The server then sets a cookie valid for 30 days, which is checked with each scan and
   message. The case of letters and extra spaces do not matter.
-- **Jen sledovat hru** opens the map without a team, as an observer. So does opening `/map` before choosing a team.
+- **Mapa** opens the map with the team chosen before. Without a team the player is an observer, who only watches.
 - The team and the nickname are remembered in the browser. The nickname is optional, but it is needed for messages.
 
 ### Mapa (`/map`)
