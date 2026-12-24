@@ -27,7 +27,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.2rem 0; }
 .error { color: #ff8f96; }
 .narrow { max-width: 22rem; margin: 0 auto; padding: 1.5rem 1rem; }
 .wide { max-width: 60rem; margin: 0 auto; padding: 0.75rem; width: 100%; }
-.logo { text-align: center; font-size: 2.4rem; letter-spacing: 0.04em; }
+.logo { margin: 0.8rem 0 1.4rem; }
+.logo img { display: block; width: 17rem; max-width: 100%; height: auto; margin: 0 auto; }
 .stack { display: grid; gap: 0.6rem; }
 .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .row > * { flex: 1 1 7rem; min-width: 0; }

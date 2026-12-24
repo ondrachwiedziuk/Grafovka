@@ -185,6 +185,7 @@ Domů**. A red number at Zprávy shows unread messages.
 
 ### Domů: choosing a team (`/`)
 
+- The logo: the name in capitals with a short line below (`logo.svg`).
 - A field for the nickname, and a large button in the color of each team. A team with a password asks for it after the tap.
 - The password is asked once. The server then sets a cookie valid for 30 days, which is checked with each scan and
   message. The case of letters and extra spaces do not matter.
