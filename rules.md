@@ -9,7 +9,7 @@ Každý hráč potřebuje mobilní telefon s touto webovou aplikací a pásku z 
 ## Tato hra
 
 - Hra trvá **90 minut**.
-- Adresa aplikace: TODO
+- Adresa aplikace: https://grafovka.chwiedziuk.cz/
 
 ## Herní plocha a bezpečnost
 
