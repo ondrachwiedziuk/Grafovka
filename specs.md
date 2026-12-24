@@ -25,6 +25,7 @@ holding nodes.
 |---|---|---|
 | Player | team selection, map with scanning, messages, statistics, rules | password of the team, if it has one |
 | Organizer (admin) | everything at `/admin`: running the game, messages, log, preparation | admin password |
+| Observer | map, messages for everybody, statistics, rules; only for watching | none |
 | Audience | big screen at `/screen` | none |
 
 Three ideas explain most of the code:
@@ -188,6 +189,7 @@ Domů**. A red number at Zprávy shows unread messages.
 - A field for the nickname, and a large button in the color of each team. A team with a password asks for it after the tap.
 - The password is asked once. The server then sets a cookie valid for 30 days, which is checked with each scan and
   message. The case of letters and extra spaces do not matter.
+- **Jen sledovat hru** opens the map without a team, as an observer. So does opening `/map` before choosing a team.
 - The team and the nickname are remembered in the browser. The nickname is optional, but it is needed for messages.
 
 ### Mapa (`/map`)
@@ -210,6 +212,9 @@ sieges, and the buttons **Skenovat kód** and **Zadat kód**.
 - The time turns red in the last minute. During a pause, the map says `Hra je pozastavená`.
 - Messages from organizers for everybody pop up over the map, and the phone vibrates.
 
+**Observers** have the bar with `Pozorovatel` and see the same map, points, sieges and messages from organizers. They have no
+buttons for scanning and are not asked for their location. The server refuses scans and messages without a team.
+
 **Scanning** works in three ways with the same result: in the page, with the camera application of the phone (the code
 opens the page, which sends the scan), or by typing the code. The answer appears over the map: blue for a new siege, green
 for a defended node or a revival, grey for information, red for a refusal. If the player has no team yet, they choose one
@@ -229,6 +234,8 @@ answer. The question survives a lost signal and closing of the page, for 10 minu
 
 Two rooms: **Všichni** for all teams and organizers, meant for questions about the game, and **Můj tým** for the team and
 organizers. Messages have the nickname, the team and the time; those of organizers have a star and a yellow outline.
+
+Observers see only the messages for everybody, and cannot write.
 
 A message has at most 500 characters, and a team can send 10 in 10 seconds. A page loads the last 100 of each room. Which
 messages were read is remembered only in the browser.

@@ -1,4 +1,4 @@
-import { $, api, inkOn, listen, myName, myTeam, setBadge, showNav, showTimer, el, toast } from "./common.js";
+import { $, api, listen, myName, myTeam, setBadge, showNav, showTeam, showTimer, el, toast } from "./common.js";
 import { navInbox, showMessages } from "./messages.js";
 
 const team = myTeam.get();
@@ -15,8 +15,8 @@ function show() {
     setBadge(badge, inbox.unread(id));
     return el("button", { type: "button", "aria-pressed": id === room, onclick: () => { room = id; show(); } }, name, badge);
   }));
-  $("#room-note").textContent = room === 0
-    ? "Vidí všechny týmy i organizátoři. Tady se ptej na hru."
+  $("#room-note").textContent = !team ? "Zprávy pro všechny."
+    : room === 0 ? "Vidí všechny týmy, organizátoři i pozorovatelé. Tady se ptej na hru."
     : game.teams.find((t) => t.id === team)?.locked ? "Vidí jen tvůj tým a organizátoři."
       : "Vidí tvůj tým a organizátoři. Tým nemá heslo, tak sem nepiš nic tajného.";
   setBadge($("#nav [data-badge]"), inbox.unread());
@@ -54,32 +54,29 @@ $("#message-form").onsubmit = async (event) => {
   }
 };
 
+// Observers only read the room for everybody.
+$("#rooms").hidden = $("#message-form").hidden = $("#name-note").hidden = !team;
+
 let loading = false;
-if (!team) {
-  location.replace("/");
-} else {
-  showNav();
-  showName();
-  document.addEventListener("visibilitychange", show);
-  listen(async (state) => {
-    if (state.version !== game?.version) {
-      if (loading) return;
-      loading = true;
-      try {
-        game = await api("GET", "/api/game");
-      } catch {
-        return;
-      } finally {
-        loading = false;
-      }
-      const mine = game.teams.find((t) => t.id === team);
-      if (!mine) return location.replace("/");
-      $("#team-name").textContent = mine.name;
-      $("#header").style.background = mine.color;
-      $("#header").style.color = inkOn(mine.color);
-      show();
+showNav();
+showName();
+document.addEventListener("visibilitychange", show);
+listen(async (state) => {
+  if (state.version !== game?.version) {
+    if (loading) return;
+    loading = true;
+    try {
+      game = await api("GET", "/api/game");
+    } catch {
+      return;
+    } finally {
+      loading = false;
     }
-    showTimer(state);
-    inbox.update(state);
-  }, (online) => { $("#offline").hidden = online; });
-}
+    const mine = game.teams.find((t) => t.id === team);
+    if (team && !mine) return location.replace("/");
+    showTeam(mine);
+    show();
+  }
+  showTimer(state);
+  inbox.update(state);
+}, (online) => { $("#offline").hidden = online; });

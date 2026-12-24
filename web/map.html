@@ -21,14 +21,15 @@
   <ol id="scores" class="scores" aria-label="Skóre"></ol>
   <div class="map-wrap">
     <div id="map"></div>
-    <button id="locate" class="locate" type="button" aria-label="Ukázat moji polohu" title="Moje poloha">◎</button>
+    <button id="locate" class="locate" type="button" hidden aria-label="Ukázat moji polohu" title="Moje poloha">◎</button>
     <div id="paused" class="paused" hidden>Hra je pozastavená</div>
     <button id="announcement" type="button" class="announcement" hidden></button>
     <div id="result" class="result" role="alert" hidden></div>
   </div>
   <section id="sieges" class="sieges" aria-label="Probíhající obléhání"></section>
   <div id="waiting" class="offline" role="status" hidden>Není signál. Sken čeká na odeslání, nech stránku otevřenou.</div>
-  <div class="actions">
+  <p id="observer" class="room-note muted" hidden>Jen sleduješ hru. Zapojit se můžeš po <a href="/">výběru týmu</a>.</p>
+  <div id="actions" class="actions" hidden>
     <button id="scan" class="button primary" type="button">Skenovat kód</button>
     <button id="manual" class="button" type="button">Zadat kód</button>
   </div>

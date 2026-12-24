@@ -41,6 +41,7 @@ export async function api(method, url, body, timeout) {
 // https:// and localhost. It is empty where they can.
 export const needsHttps = (what) => (window.isSecureContext ? "" : `${what} prohlížeč povolí jen na adrese s https://, tahle ji nemá.`);
 
+// myTeam is 0 for observers. They see the map and messages for everybody, but cannot scan or write.
 export const myTeam = {
   get: () => Number(localStorage.getItem("team")) || 0,
   set: (id) => localStorage.setItem("team", id),
@@ -80,6 +81,14 @@ export function listen(onState, onOnline = () => {}, view = "") {
     }
   }, 1000);
   document.addEventListener("visibilitychange", connect);
+}
+
+// showTeam puts the team, or that this is an observer, to the header.
+export function showTeam(team) {
+  $("#team-name").textContent = team ? team.name : "Pozorovatel";
+  $("#header").style.background = team ? team.color : "";
+  $("#header").style.color = team ? inkOn(team.color) : "";
+  $("#observer").hidden = !!team;
 }
 
 // showTimer writes the time of the game to the header.

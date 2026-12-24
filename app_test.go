@@ -913,6 +913,34 @@ func TestProblems(t *testing.T) {
 	contains("podobná bílé", 0, at(0), func(g *Game) { g.Teams[1].Color = "#FAFAFA" })
 }
 
+// Observers have no team. They read what is for everybody, but cannot change anything.
+func TestObserver(t *testing.T) {
+	e := newEnv(t)
+	e.do("POST", "/api/messages", `{"team_id":1,"author":"Petr","text":"ahoj"}`)
+	e.do("POST", "/api/messages", `{"team_id":1,"team_only":true,"author":"Petr","text":"plan"}`)
+	for _, path := range []string{"/api/game", "/api/stats", "/map", "/chat"} {
+		if status, body := e.do("GET", path, ""); status != 200 {
+			t.Errorf("%s: %d %s", path, status, body)
+		}
+	}
+	if status, body := e.do("GET", "/api/messages?team=0", ""); status != 200 || !strings.Contains(body, "ahoj") || strings.Contains(body, "plan") {
+		t.Error("messages:", status, body)
+	}
+	for _, body := range []string{`{"team_id":0,"code":"` + e.code(2) + `"}`, `{"code":"` + e.code(2) + `"}`} {
+		if status, out := e.do("POST", "/api/scan", body); status != 401 {
+			t.Errorf("scan %s: %d %s", body, status, out)
+		}
+	}
+	for _, body := range []string{`{"team_id":0,"author":"Eva","text":"x"}`, `{"author":"Eva","text":"x"}`} {
+		if status, out := e.do("POST", "/api/messages", body); status != 400 {
+			t.Errorf("message %s: %d %s", body, status, out)
+		}
+	}
+	if len(e.app.events) != 0 || len(e.app.messages) != 2 {
+		t.Error("an observer changed the game:", e.app.events, e.app.messages)
+	}
+}
+
 func TestTeamPasswords(t *testing.T) {
 	e := newEnv(t)
 	admin := e.login()
