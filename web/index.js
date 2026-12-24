@@ -7,9 +7,6 @@ $("#name").oninput = () => myName.set($("#name").value);
 const code = new URLSearchParams(location.search).get("c");
 if (code) $("#intro").textContent = "Vyber si svůj tým, kód se pak odešle";
 
-// Without a team the player is an observer, who only watches.
-$("#observe").onclick = () => myTeam.set(0);
-
 const next = code ? `/c/${encodeURIComponent(code)}` : "/map";
 let chosen;
 
