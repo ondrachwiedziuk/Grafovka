@@ -197,7 +197,7 @@ Copyright (C) 2026 the authors of Grafovka. It is free software under the
 It is based on the game and the rules of swordmap, which has the same license.
 
 `web/aztec.js` follows the Aztec encoder of [ZXing](https://github.com/zxing/zxing) (Apache-2.0).
-The letters in `web/logo.svg` are outlines from DejaVu Sans.
+The letters in `web/logo.svg` and `web/favicon.svg` are outlines from DejaVu Sans.
 
 The libraries and fonts in `web/vendor` have their own licenses: Leaflet (BSD-2-Clause), html5-qrcode (Apache-2.0),
 qrcode-generator (MIT) and DejaVu fonts (Bitstream Vera). Their texts are in `web/vendor/licenses` or in the files
