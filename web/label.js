@@ -108,6 +108,7 @@ export async function drawLabel(canvas, name, code, url, type = "qr") {
 }
 
 const CHUNK_LINES = 32; // the printer takes the picture in blocks of this many lines
+const EMPTY_CHUNKS = 5; // white strip at the end (20 mm), as the printer stops before it prints everything
 const DENSITY = 12; // 1-15, higher is darker
 const SPEED = 3; // 1-5, lower is darker
 
@@ -116,8 +117,7 @@ export function printJob(canvas) {
   const { width, height } = canvas;
   const { data } = canvas.getContext("2d").getImageData(0, 0, width, height);
   const perLine = Math.ceil(width / 8);
-  // Whole blocks, and one empty block more.
-  const lines = (Math.ceil(height / CHUNK_LINES) + 1) * CHUNK_LINES;
+  const lines = (Math.ceil(height / CHUNK_LINES) + EMPTY_CHUNKS) * CHUNK_LINES;
   const raster = new Uint8Array(perLine * lines);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
